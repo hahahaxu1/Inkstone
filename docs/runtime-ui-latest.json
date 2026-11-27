@@ -1,0 +1,482 @@
+{
+  "generatedAt": "2026-11-27T12:53:21.830Z",
+  "executable": "D:\\dev\\proj\\design\\TyporaReverse\\src-tauri\\target\\release\\inkstone.exe",
+  "executableBytes": 13751296,
+  "executableSha256": "1253794CA0605D7EDE2198D3ED228F5D6378E09CAA176BA3C6E218F1E6948437",
+  "checksPassed": 93,
+  "checksTotal": 93,
+  "documentPath": "D:\\dev\\proj\\design\\TyporaReverse\\.test-runtime\\ui-smoke\\workspace\\runtime-note.md",
+  "screenshotPath": "D:\\dev\\proj\\design\\TyporaReverse\\design\\screenshots\\runtime-g5-light.png",
+  "performance": {
+    "editorReadyMs": 917,
+    "typingP95Ms": 14.2
+  },
+  "editorShotPath": "D:\\dev\\proj\\design\\TyporaReverse\\design\\screenshots\\runtime-g5-editor.png",
+  "checks": [
+    {
+      "name": "session-view-state-triggered",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "session-scroll-persisted",
+      "value": true,
+      "detail": "{\"openPaths\":[\"D:\\\\dev\\\\proj\\\\design\\\\TyporaReverse\\\\.test-runtime\\\\ui-smoke\\\\workspace\\\\runtime-note.md\"],\"activePath\":\"D:\\\\dev\\\\proj\\\\design\\\\TyporaReverse\\\\.test-runtime\\\\ui-smoke\\\\workspace\\\\runtime-note.md\",\"workspaceRoot\":\"D:\\\\dev\\\\proj\\\\design\\\\TyporaReverse\\\\.test-runtime\\\\ui-smoke\\\\workspace\",\"editorMode\":\"live\",\"editorAccessMode\":\"edit\",\"sidebarVisible\":true,\"documents\":[{\"path\":\"D:\\\\dev\\\\proj\\\\design\\\\TyporaReverse\\\\.test-runtime\\\\ui-smoke\\\\workspace\\\\runtime-note.md\",\"liveCursor\":7,\"sourceCursor\":6,\"scrollTop\":240}]}"
+    },
+    {
+      "name": "session-cursor-persisted",
+      "value": true,
+      "detail": "{\"openPaths\":[\"D:\\\\dev\\\\proj\\\\design\\\\TyporaReverse\\\\.test-runtime\\\\ui-smoke\\\\workspace\\\\runtime-note.md\"],\"activePath\":\"D:\\\\dev\\\\proj\\\\design\\\\TyporaReverse\\\\.test-runtime\\\\ui-smoke\\\\workspace\\\\runtime-note.md\",\"workspaceRoot\":\"D:\\\\dev\\\\proj\\\\design\\\\TyporaReverse\\\\.test-runtime\\\\ui-smoke\\\\workspace\",\"editorMode\":\"live\",\"editorAccessMode\":\"edit\",\"sidebarVisible\":true,\"documents\":[{\"path\":\"D:\\\\dev\\\\proj\\\\design\\\\TyporaReverse\\\\.test-runtime\\\\ui-smoke\\\\workspace\\\\runtime-note.md\",\"liveCursor\":7,\"sourceCursor\":6,\"scrollTop\":240}]}"
+    },
+    {
+      "name": "live-preview-node",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "custom-theme-injection",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "mode-groups-separated",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "editor-context-menu",
+      "value": true,
+      "detail": "{\"ariaLabel\":\"编辑器菜单\",\"position\":\"fixed\",\"background\":\"rgb(255, 253, 248)\",\"height\":249,\"text\":\"剪切Ctrl+X复制Ctrl+C粘贴Ctrl+V删除Delete全选Ctrl+A格式插入\",\"items\":[\"剪切Ctrl+X\",\"复制Ctrl+C\",\"粘贴Ctrl+V\",\"删除Delete\",\"全选Ctrl+A\",\"格式\",\"插入\"]}"
+    },
+    {
+      "name": "editor-format-submenu",
+      "value": true,
+      "detail": "{\"text\":\"粗体Ctrl+B斜体Ctrl+I行内代码Ctrl+E链接Ctrl+K引用Ctrl+Shift+9无序列表Ctrl+Shift+8有序列表Ctrl+Shift+7任务列表Ctrl+Shift+T清除格式\",\"items\":[\"粗体Ctrl+B\",\"斜体Ctrl+I\",\"行内代码Ctrl+E\",\"链接Ctrl+K\",\"引用Ctrl+Shift+9\",\"无序列表Ctrl+Shift+8\",\"有序列表Ctrl+Shift+7\",\"任务列表Ctrl+Shift+T\",\"清除格式\"]}"
+    },
+    {
+      "name": "editor-insert-submenu",
+      "value": true,
+      "detail": "{\"text\":\"图片Ctrl+Shift+I表格Ctrl+T代码块公式块Ctrl+Shift+M分隔线脚注目录\",\"items\":[\"图片Ctrl+Shift+I\",\"表格Ctrl+T\",\"代码块\",\"公式块Ctrl+Shift+M\",\"分隔线\",\"脚注\",\"目录\"]}"
+    },
+    {
+      "name": "tab-context-menu",
+      "value": true,
+      "detail": "{\"ariaLabel\":\"标签页菜单\",\"position\":\"fixed\",\"background\":\"rgb(255, 253, 248)\",\"height\":218,\"text\":\"保存Ctrl+S另存为Ctrl+Shift+S复制完整路径关闭标签Ctrl+W关闭其他标签关闭右侧标签\",\"items\":[\"保存Ctrl+S\",\"另存为Ctrl+Shift+S\",\"复制完整路径\",\"关闭标签Ctrl+W\",\"关闭其他标签\",\"关闭右侧标签\"]}"
+    },
+    {
+      "name": "titlebar-no-context-menu",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "statusbar-no-context-menu",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "code-block-label-hidden",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "code-block-syntax-highlighted",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "code-language-themed-select",
+      "value": true,
+      "detail": "{\"nativeSelects\":0,\"expanded\":\"true\",\"position\":\"fixed\",\"background\":\"rgb(255, 253, 248)\",\"radius\":7,\"width\":160,\"height\":300,\"options\":[\"text\",\"javascript\",\"typescript\",\"html\",\"css\",\"json\",\"markdown\",\"python\",\"rust\",\"csharp\",\"java\",\"sql\",\"bash\",\"powershell\",\"yaml\",\"toml\",\"go\",\"cpp\"]}"
+    },
+    {
+      "name": "diagram-kind-themed-select",
+      "value": true,
+      "detail": "{\"nativeSelects\":0,\"expanded\":\"true\",\"position\":\"fixed\",\"background\":\"rgb(255, 253, 248)\",\"radius\":7,\"options\":[\"mermaid\",\"sequence\",\"flow\",\"zenuml\"]}"
+    },
+    {
+      "name": "typewriter-mode-clicked",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "typewriter-mode-enabled",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "typewriter-code-block-click-centers",
+      "value": true,
+      "detail": "{\"before\":{\"ratio\":0.10817451980792317},\"after\":{\"ratio\":0.4599152160864346,\"codeTop\":563.109375,\"viewportTop\":180,\"viewportHeight\":833,\"typewriterPressed\":\"true\"}}"
+    },
+    {
+      "name": "escaped-literal-and-inline-math",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "cjk-strong-and-code-regression",
+      "value": true,
+      "detail": "{\"text\":\"当树叶状态切换，或在空中受到剧烈阵风时，角速度不会瞬间突变，而是通过指数平滑（1 - Math.exp(-dt * k)）向目标角速度缓入缓出，视觉上更加柔和。\",\"strong\":\"指数平滑\",\"code\":\"1 - Math.exp(-dt * k)\",\"rawStrongMarker\":false,\"rawHtmlMarker\":false}"
+    },
+    {
+      "name": "math-toolbar-hover-grace",
+      "value": true,
+      "detail": "{\"visibleClass\":true,\"opacity\":0.988586,\"pointerEvents\":\"auto\"}"
+    },
+    {
+      "name": "math-toolbar-stays-clickable",
+      "value": true,
+      "detail": "{\"visibleClass\":true,\"selected\":false,\"opacity\":1,\"pointerEvents\":\"auto\"}"
+    },
+    {
+      "name": "math-toolbar-hides-after-grace",
+      "value": true,
+      "detail": "{\"visibleClass\":false,\"opacity\":0,\"pointerEvents\":\"none\"}"
+    },
+    {
+      "name": "math-inline-focus-is-quiet",
+      "value": true,
+      "detail": "{\"selected\":true,\"toolbarOpacity\":0,\"toolbarPointerEvents\":\"none\",\"outlineStyle\":\"none\",\"outlineWidth\":3,\"userSelect\":\"none\"}"
+    },
+    {
+      "name": "workspace-single-file-list",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "file-context-menu",
+      "value": true,
+      "detail": "{\"ariaLabel\":\"文件菜单\",\"position\":\"fixed\",\"background\":\"rgb(255, 253, 248)\",\"height\":178,\"text\":\"打开文档复制完整路径重命名创建副本移到回收站\",\"items\":[\"打开文档\",\"复制完整路径\",\"重命名\",\"创建副本\",\"移到回收站\"]}"
+    },
+    {
+      "name": "workspace-context-menu",
+      "value": true,
+      "detail": "{\"ariaLabel\":\"工作区菜单\",\"position\":\"fixed\",\"background\":\"rgb(255, 253, 248)\",\"height\":116,\"text\":\"新建文件新建文件夹刷新文件树\",\"items\":[\"新建文件\",\"新建文件夹\",\"刷新文件树\"]}"
+    },
+    {
+      "name": "workspace-sidebar-menu",
+      "value": true,
+      "detail": "{\"ariaLabel\":\"工作区菜单\",\"position\":\"fixed\",\"background\":\"rgb(255, 253, 248)\",\"height\":209,\"text\":\"新建文档Ctrl+N快速打开Ctrl+P打开文件夹固定当前文件夹刷新文件树关闭工作区\",\"items\":[\"新建文档Ctrl+N\",\"快速打开Ctrl+P\",\"打开文件夹\",\"固定当前文件夹\",\"刷新文件树\",\"关闭工作区\"]}"
+    },
+    {
+      "name": "search-sidebar-no-context-menu",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "recovery-sidebar-no-context-menu",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "view-menu-active-mode-marker",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "cursor-selected-in-live",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "cursor-shared-live-to-source",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "cursor-shared-source-to-live",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "live-editor-below-content-click-ends-document",
+      "value": true,
+      "detail": "{\"atLastBlock\":true,\"anchorText\":\"Runtime filler paragraph 36.\",\"lastText\":\"Runtime filler paragraph 36.\"}"
+    },
+    {
+      "name": "mode-switch-live-to-source-shows-cursor-line",
+      "value": true,
+      "detail": "{\"text\":\"Runtime filler paragraph 36.\",\"visible\":true,\"scrollTop\":1861,\"lineTop\":817.96875,\"scrollerTop\":180,\"scrollerBottom\":1013}"
+    },
+    {
+      "name": "mode-switch-source-to-live-shows-cursor-line",
+      "value": true,
+      "detail": "{\"text\":\"Runtime filler paragraph 36.\",\"visible\":true,\"scrollTop\":2349,\"blockTop\":814.453125,\"blockBottom\":845.390625,\"scrollerTop\":180,\"scrollerBottom\":1013}"
+    },
+    {
+      "name": "outline-dropdown-themed",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "outline-context-menu",
+      "value": true,
+      "detail": "{\"ariaLabel\":\"大纲菜单\",\"position\":\"fixed\",\"background\":\"rgb(255, 253, 248)\",\"height\":116,\"text\":\"查找全部展开全部收起\",\"items\":[\"查找\",\"全部展开\",\"全部收起\"]}"
+    },
+    {
+      "name": "outline-collapse-all",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "outline-expand-all",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "outline-target-clicked",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "outline-jump-upper-middle",
+      "value": true,
+      "detail": "{\"ratio\":0.3624324729891957,\"top\":481.90625,\"viewportTop\":180,\"height\":833}"
+    },
+    {
+      "name": "focus-mode-clicked",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "focus-mode-layout-height",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "focus-mode-text-visible",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "rename-dialog-opened",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "rename-dialog-themed",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "theme-toggle-vertically-centered",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "editor-has-no-focus-ring",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "scrollbar-is-themed",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "dictionary-fetch",
+      "value": true,
+      "detail": "{\"affStatus\":200,\"dicStatus\":200,\"affLength\":3289,\"dicLength\":600785,\"spellcheckAttribute\":\"true\"}"
+    },
+    {
+      "name": "spellcheck-decoration",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "spellcheck-suggestions",
+      "value": true,
+      "detail": "{\"ariaLabel\":\"编辑器菜单\",\"position\":\"fixed\",\"background\":\"rgb(255, 253, 248)\",\"height\":343,\"text\":\"拼写建议misspelled添加到词典剪切Ctrl+X复制Ctrl+C粘贴Ctrl+V删除Delete全选Ctrl+A格式插入\",\"items\":[\"misspelled\",\"添加到词典\",\"剪切Ctrl+X\",\"复制Ctrl+C\",\"粘贴Ctrl+V\",\"删除Delete\",\"全选Ctrl+A\",\"格式\",\"插入\"]}"
+    },
+    {
+      "name": "readonly-mode",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "readonly-math-singleclick-is-stable",
+      "value": true,
+      "detail": "[{\"index\":0,\"paragraphText\":\"公式复制编辑  取消保存\",\"nodeHeight\":33.40625,\"mathHeight\":25,\"mathClass\":\"MathJax\",\"insideParagraph\":true,\"selectionText\":\"\"},{\"index\":1,\"paragraphText\":\"Escaped literals: *star-target* and _underscore-target_. Inline math: 公式复制编辑取消保存 and 公式复制编\",\"nodeHeight\":33.40625,\"mathHeight\":25,\"mathClass\":\"MathJax\",\"insideParagraph\":true,\"selectionText\":\"\"},{\"index\":2,\"paragraphText\":\"Escaped literals: *star-target* and _underscore-target_. Inline math: 公式复制编辑取消保存 and 公式复制编\",\"nodeHeight\":33.40625,\"mathHeight\":25,\"mathClass\":\"MathJax\",\"insideParagraph\":true,\"selectionText\":\"\"}]"
+    },
+    {
+      "name": "readonly-math-doubleclick-is-stable",
+      "value": true,
+      "detail": "{\"nodeTop\":579.390625,\"nodeBottom\":612.796875,\"paragraphTop\":579.1875,\"paragraphBottom\":612.796875,\"insideParagraph\":true,\"editorHidden\":true,\"editingClass\":false,\"selectedClass\":false,\"selectionText\":\"\",\"node\":{\"tag\":\"SPAN\",\"className\":\"atom-node math-inline-node is-toolbar-visible\",\"top\":579.390625,\"bottom\":612.796875,\"width\":108.921875,\"height\":33.40625,\"display\":\"inline-flex\",\"visibility\":\"visible\",\"opacity\":\"1\",\"position\":\"relative\"},\"toolbar\":{\"tag\":\"DIV\",\"className\":\"node-toolbar\",\"top\":550.390625,\"bottom\":576.390625,\"width\":47,\"height\":26,\"display\":\"flex\",\"visibility\":\"visible\",\"opacity\":\"1\",\"position\":\"absolute\"},\"render\":{\"tag\":\"DIV\",\"className\":\"math-inline-render\",\"top\":579.390625,\"bottom\":612.796875,\"width\":108.921875,\"height\":33.40625,\"display\":\"block\",\"visibility\":\"visible\",\"opacity\":\"1\",\"position\":\"static\"},\"math\":{\"tag\":\"MJX-CONTAINER\",\"className\":\"MathJax\",\"top\":583.390625,\"bottom\":608.390625,\"width\":108.921875,\"height\":25,\"display\":\"inline\",\"visibility\":\"visible\",\"opacity\":\"1\",\"position\":\"static\"},\"editor\":{\"tag\":\"DIV\",\"className\":\"node-editor-wrap\",\"top\":0,\"bottom\":0,\"width\":0,\"height\":0,\"display\":\"none\",\"visibility\":\"visible\",\"opacity\":\"1\",\"position\":\"absolute\"},\"mathClass\":\"MathJax\",\"children\":[{\"tag\":\"DIV\",\"className\":\"node-toolbar\",\"top\":550.390625,\"bottom\":576.390625,\"width\":47,\"height\":26,\"display\":\"flex\",\"visibility\":\"visible\",\"opacity\":\"1\",\"position\":\"absolute\"},{\"tag\":\"DIV\",\"className\":\"math-inline-render\",\"top\":579.390625,\"bottom\":612.796875,\"width\":108.921875,\"height\":33.40625,\"display\":\"block\",\"visibility\":\"visible\",\"opacity\":\"1\",\"position\":\"static\"},{\"tag\":\"DIV\",\"className\":\"node-editor-wrap\",\"top\":0,\"bottom\":0,\"width\":0,\"height\":0,\"display\":\"none\",\"visibility\":\"visible\",\"opacity\":\"1\",\"position\":\"absolute\"}]}"
+    },
+    {
+      "name": "edit-mode",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "live-edit-before-mode-switch",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "source-mode",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "source-context-menu",
+      "value": true,
+      "detail": "{\"ariaLabel\":\"源码菜单\",\"position\":\"fixed\",\"background\":\"rgb(255, 253, 248)\",\"height\":249,\"text\":\"撤销Ctrl+Z重做Ctrl+Y剪切Ctrl+X复制Ctrl+C粘贴Ctrl+V删除Delete全选Ctrl+A\",\"items\":[\"撤销Ctrl+Z\",\"重做Ctrl+Y\",\"剪切Ctrl+X\",\"复制Ctrl+C\",\"粘贴Ctrl+V\",\"删除Delete\",\"全选Ctrl+A\"]}"
+    },
+    {
+      "name": "cross-mode-undo",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "image-drop-event",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "image-node-rendered",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "image-tools-not-squashed",
+      "value": true,
+      "detail": "{\"tools\":{\"width\":226,\"height\":36,\"overflow\":\"visible\",\"display\":\"flex\",\"opacity\":1},\"node\":{\"width\":320,\"height\":120,\"top\":725.453125,\"bottom\":845.453125,\"selected\":true},\"buttons\":[{\"label\":\"替换图片\",\"width\":34,\"height\":28,\"lineHeight\":\"0px\",\"display\":\"grid\",\"visibility\":\"visible\",\"icon\":true},{\"label\":\"打开图片\",\"width\":34,\"height\":28,\"lineHeight\":\"0px\",\"display\":\"grid\",\"visibility\":\"visible\",\"icon\":true},{\"label\":\"复制路径\",\"width\":34,\"height\":28,\"lineHeight\":\"0px\",\"display\":\"grid\",\"visibility\":\"visible\",\"icon\":true},{\"label\":\"复制\",\"width\":34,\"height\":28,\"lineHeight\":\"0px\",\"display\":\"grid\",\"visibility\":\"visible\",\"icon\":true},{\"label\":\"上传图片\",\"width\":34,\"height\":28,\"lineHeight\":\"0px\",\"display\":\"grid\",\"visibility\":\"visible\",\"icon\":true},{\"label\":\"删除图片（Shift 同时删除文件）\",\"width\":34,\"height\":28,\"lineHeight\":\"0px\",\"display\":\"grid\",\"visibility\":\"visible\",\"icon\":true}]}"
+    },
+    {
+      "name": "image-context-menu",
+      "value": true,
+      "detail": "{\"ariaLabel\":\"图片菜单\",\"position\":\"fixed\",\"background\":\"rgb(255, 253, 248)\",\"height\":209,\"text\":\"打开图片替换图片复制图片复制路径上传图片从文档中移除图片\",\"items\":[\"打开图片\",\"替换图片\",\"复制图片\",\"复制路径\",\"上传图片\",\"从文档中移除图片\"]}"
+    },
+    {
+      "name": "encoding-control",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "theme-toggle",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "context-menu-dark",
+      "value": true,
+      "detail": "{\"ariaLabel\":\"编辑器菜单\",\"position\":\"fixed\",\"background\":\"rgb(36, 37, 32)\",\"height\":249,\"text\":\"剪切Ctrl+X复制Ctrl+C粘贴Ctrl+V删除Delete全选Ctrl+A格式插入\",\"items\":[\"剪切Ctrl+X\",\"复制Ctrl+C\",\"粘贴Ctrl+V\",\"删除Delete\",\"全选Ctrl+A\",\"格式\",\"插入\"]}"
+    },
+    {
+      "name": "theme-select-menu-dark",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "node-select-menu-dark",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "preferences-dialog",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "preferences-no-context-menu",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "preferences-closes",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "custom-export-result",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "pdf-export-result",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "pdf-file-header",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "pdf-title-bookmark",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "html-export-result",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "cjk-quoted-strong-rendered",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "workspace-footer-compact",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "sidebar-active-button-toggles",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "empty-placeholder-does-not-push-caret",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "empty-editor-below-content-click-starts-document",
+      "value": true,
+      "detail": "{\"empty\":true,\"atFirstBlock\":true,\"anchorOffset\":0}"
+    },
+    {
+      "name": "untitled-tabs-do-not-increment",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "workspace-can-be-closed",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "open-documents-head-vertically-centered",
+      "value": true,
+      "detail": "{\"alignItems\":\"center\",\"headHeight\":36,\"items\":[{\"tag\":\"SPAN\",\"text\":\"工作区\",\"top\":363.703125,\"bottom\":387.703125,\"center\":375.703125,\"height\":24},{\"tag\":\"DIV\",\"text\":\"打开顺序\",\"top\":363.703125,\"bottom\":387.703125,\"center\":375.703125,\"height\":24},{\"tag\":\"DIV\",\"text\":\"平铺\",\"top\":363.703125,\"bottom\":387.703125,\"center\":375.703125,\"height\":24},{\"tag\":\"SMALL\",\"text\":\"1\",\"top\":363.703125,\"bottom\":387.703125,\"center\":375.703125,\"height\":24}],\"centerSpread\":0}"
+    },
+    {
+      "name": "workspace-empty-footer-bottom-aligned",
+      "value": true,
+      "detail": "{\"viewClass\":\"sidebar-view active no-workspace\",\"viewBottom\":1013,\"sidebarBottom\":1013,\"documentHeight\":622.078125,\"footerTop\":978.78125,\"footerBottom\":1013,\"footerHeight\":34.21875,\"footerText\":\"还没有打开的文档1 标签\"}"
+    },
+    {
+      "name": "unsaved-close-dialog",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "graceful-close",
+      "value": true,
+      "detail": "pid=9536"
+    },
+    {
+      "name": "session-scroll-restored",
+      "value": true,
+      "detail": "{\"scrollTop\":208,\"scrollHeight\":3182,\"clientHeight\":833}"
+    },
+    {
+      "name": "graceful-close-after-restore",
+      "value": true,
+      "detail": "pid=16392"
+    }
+  ]
+}

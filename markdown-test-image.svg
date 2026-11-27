@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="240" viewBox="0 0 960 240" role="img" aria-labelledby="title desc">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#115e59"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#67e8f9"/>
+      <stop offset="100%" stop-color="#a7f3d0"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="240" rx="18" fill="url(#bg)"/>
+  <circle cx="880" cy="30" r="120" fill="#67e8f9" opacity="0.08"/>
+  <circle cx="90" cy="225" r="90" fill="#a7f3d0" opacity="0.06"/>
+  <text id="title" x="480" y="107" fill="url(#accent)" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="46" font-weight="700" text-anchor="middle">Markdown Image Test</text>
+  <text id="desc" x="480" y="158" fill="#e2e8f0" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle">本地相对路径 · SVG · 标题与替代文本</text>
+  <rect x="300" y="186" width="360" height="4" rx="2" fill="url(#accent)" opacity="0.8"/>
+</svg>

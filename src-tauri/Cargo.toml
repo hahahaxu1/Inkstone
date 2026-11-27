@@ -1,0 +1,61 @@
+[package]
+name = "inkstone"
+version = "0.1.0"
+description = "Inkstone Windows Markdown editor"
+authors = ["Inkstone"]
+edition = "2024"
+rust-version = "1.90"
+
+[lib]
+name = "inkstone_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.7.6", features = [] }
+
+[dependencies]
+arboard = "3.6"
+atomicwrites = "0.4"
+base64 = "0.22"
+chardetng = "0.1"
+encoding_rs = "0.8"
+hex = "0.4"
+lopdf = "0.38"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp", "avif"] }
+natord = "1"
+notify = "8"
+pathdiff = "0.2"
+percent-encoding = "2"
+regex = "1"
+rfd = "0.15"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tauri = { version = "2.12.7", features = [] }
+tauri-plugin-single-instance = "2.5.5"
+tauri-plugin-window-state = "2.5.0"
+tempfile = "3"
+thiserror = "2"
+trash = "5"
+walkdir = "2"
+winreg = "0.55"
+
+[dev-dependencies]
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true
+
+[target.'cfg(windows)'.dependencies]
+webview2-com = "0.39.1"
+jumplist_win = "0.0.4"
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_System_Com", "Win32_UI_Shell"] }
+
+
+
+
+
+

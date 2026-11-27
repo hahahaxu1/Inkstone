@@ -1,0 +1,58 @@
+{
+  "name": "Inkstone Paper Studio",
+  "concepts": ["folio", "studio", "focus"],
+  "recommended": "folio",
+  "dimensions": {
+    "titleBar": 44,
+    "tabBar": 36,
+    "statusBar": 28,
+    "rail": 50,
+    "sidebar": 272,
+    "outline": 236,
+    "paperColumn": 760,
+    "radiusMax": 8,
+    "minimumWindow": { "width": 1024, "height": 720 }
+  },
+  "typography": {
+    "ui": ["Segoe UI Variable Text", "Microsoft YaHei UI", "Segoe UI", "sans-serif"],
+    "document": ["Iowan Old Style", "Source Han Serif SC", "Noto Serif CJK SC", "SimSun", "Georgia", "serif"],
+    "mono": ["JetBrains Mono", "Cascadia Code", "Consolas", "monospace"],
+    "documentSize": 16,
+    "documentLineHeight": 1.9
+  },
+  "light": {
+    "canvas": "#F3F0E8",
+    "panel": "#F7F4ED",
+    "paper": "#FFFDF8",
+    "ink": "#23221F",
+    "muted": "#79756C",
+    "accent": "#586F63",
+    "accentWash": "#EDF2EE",
+    "gold": "#9A7E51",
+    "danger": "#8B5148"
+  },
+  "dark": {
+    "canvas": "#171815",
+    "panel": "#1D1E1B",
+    "paper": "#242520",
+    "ink": "#EAE5DA",
+    "muted": "#9C978D",
+    "accent": "#9DB8A9",
+    "accentWash": "#29342E",
+    "gold": "#C5AA77",
+    "danger": "#D29B90"
+  },
+  "motion": {
+    "fast": 120,
+    "normal": 180,
+    "easing": "cubic-bezier(.2,.75,.25,1)"
+  },
+  "rules": {
+    "uiEmoji": false,
+    "coloredIcons": false,
+    "iconStyle": "monochrome inline SVG",
+    "heavyCards": false,
+    "reducedMotion": true,
+    "highContrast": true
+  }
+}

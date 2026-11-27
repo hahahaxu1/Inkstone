@@ -1,0 +1,15 @@
+{
+  "GeneratedAt": "2026-11-27T12:54:44.6442418Z",
+  "Installer": "D:\\dev\\proj\\design\\TyporaReverse\\src-tauri\\target\\release\\bundle\\nsis\\Inkstone_0.1.0_x64-setup.exe",
+  "InstallerBytes": 9655314,
+  "InstallerSha256": "E6BE0703473AB58F3EA20BB6D2B01629299CD92EA83750D6FE258E528021B329",
+  "Skipped": true,
+  "Reason": "Existing Inkstone installation in HKCU would be overwritten by smoke testing.",
+  "ExistingInstallLocation": "D:\\dev\\tools\\md\\Inkstone",
+  "FileAssociation": null,
+  "ExplorerNew": null,
+  "OpenWith": null,
+  "UninstallEntry": null,
+  "InstalledRuntimeSmoke": null,
+  "Uninstalled": null
+}

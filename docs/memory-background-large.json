@@ -1,0 +1,224 @@
+{
+  "GeneratedAt": "2026-11-27T11:59:24.6519032Z",
+  "Executable": "D:\\dev\\proj\\design\\TyporaReverse\\src-tauri\\target\\release\\inkstone.exe",
+  "ExecutableBytes": 13747712,
+  "ExecutableSha256": "0A0899B4E6BFC2281017771D890278C1CE8E541B2F7C1274E80829B5A9D8DBB0",
+  "DocumentMode": "large",
+  "SpellCheck": true,
+  "BrowserArguments": "",
+  "DocumentBytes": 1003079,
+  "StartupMilliseconds": 138.8,
+  "RootPrivateBytes": 7143424,
+  "RootWorkingSetBytes": 35061760,
+  "TreePrivateBytes": 407523328,
+  "TreeWorkingSetBytes": 503758848,
+  "ProcessCount": 7,
+  "Processes": [
+    {
+      "Name": "msedgewebview2",
+      "Kind": "gpu-process",
+      "ProcessId": 6152,
+      "ParentProcessId": 13160,
+      "PrivateBytes": 188645376,
+      "WorkingSetBytes": 86568960,
+      "CommandLine": "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.33\\msedgewebview2.exe\" --type=gpu-process --gpu-recent-crash-count=0 --noerrdialogs --user-data-dir=\"D:\\dev\\proj\\design\\TyporaReverse\\.test-runtime\\performance-smoke\\webview\\EBWebView\" --webview-exe-name=inkstone.exe --webview-exe-version=0.1.0 --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --gpu-preferences=WAAAAAAAAABgAACBAAAAAAAAAAAAAGAAQAAAAAAAAAADAAAAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAoAAAAAAAAAAgAAAAAAAAAEAAAAAIAAAABAAAAAAAAAAgAAAAAAAAACAAAAAAAAAA= --startup-read-main-dll --metrics-shmem-handle=2224,i,11627942714880649834,14977005823197238092,262144 --field-trial-handle=2408,i,3013710941154145359,41444317036736783,262144 --disable-features=msPdfOOUI,msSmartScreenProtection,msWebOOUI --variations-seed-version --pseudonymization-salt-handle=2364,i,15103892271319653501,16565240514764316226,4 --trace-process-track-uuid=3190708988185955192 --mojo-platform-channel-handle=2308 /prefetch:2 /pfhostedapp:a15512e6d26aeb60cf1bb2e48f623434a3eee148"
+    },
+    {
+      "Name": "msedgewebview2",
+      "Kind": "renderer",
+      "ProcessId": 9580,
+      "ParentProcessId": 13160,
+      "PrivateBytes": 144613376,
+      "WorkingSetBytes": 184274944,
+      "CommandLine": "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.33\\msedgewebview2.exe\" --type=renderer --noerrdialogs --user-data-dir=\"D:\\dev\\proj\\design\\TyporaReverse\\.test-runtime\\performance-smoke\\webview\\EBWebView\" --webview-exe-name=inkstone.exe --webview-exe-version=0.1.0 --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --autoplay-policy=no-user-gesture-required --video-capture-use-gpu-memory-buffer --lang=zh-CN --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=5 --ssd-no-pressure-read-main-dll --launch-time-ticks=1315977607939 --metrics-shmem-handle=4216,i,237696602805022349,13584903283366608294,1048576 --field-trial-handle=2408,i,3013710941154145359,41444317036736783,262144 --disable-features=msPdfOOUI,msSmartScreenProtection,msWebOOUI --variations-seed-version --pseudonymization-salt-handle=2364,i,15103892271319653501,16565240514764316226,4 --trace-process-track-uuid=3190708990997080739 --mojo-platform-channel-handle=4228 /pfhostedapp:a15512e6d26aeb60cf1bb2e48f623434a3eee148 /prefetch:1"
+    },
+    {
+      "Name": "msedgewebview2",
+      "Kind": "browser",
+      "ProcessId": 13160,
+      "ParentProcessId": 50252,
+      "PrivateBytes": 43802624,
+      "WorkingSetBytes": 122167296,
+      "CommandLine": "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.33\\msedgewebview2.exe\" --embedded-browser-webview=1 --webview-exe-name=inkstone.exe --webview-exe-version=0.1.0 --user-data-dir=\"D:\\dev\\proj\\design\\TyporaReverse\\.test-runtime\\performance-smoke\\webview\\EBWebView\" --noerrdialogs --embedded-browser-webview-dpi-awareness=2 --autoplay-policy=no-user-gesture-required --disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection --lang=zh-CN --mojo-named-platform-channel-pipe=50252.19504.11775420202092931113 /pfhostedapp:a15512e6d26aeb60cf1bb2e48f623434a3eee148"
+    },
+    {
+      "Name": "msedgewebview2",
+      "Kind": "utility",
+      "ProcessId": 50856,
+      "ParentProcessId": 13160,
+      "PrivateBytes": 13279232,
+      "WorkingSetBytes": 43143168,
+      "CommandLine": "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.33\\msedgewebview2.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=zh-CN --service-sandbox-type=none --noerrdialogs --user-data-dir=\"D:\\dev\\proj\\design\\TyporaReverse\\.test-runtime\\performance-smoke\\webview\\EBWebView\" --webview-exe-name=inkstone.exe --webview-exe-version=0.1.0 --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --startup-read-main-dll --metrics-shmem-handle=2560,i,17774393929166788715,12727253515529297381,524288 --field-trial-handle=2408,i,3013710941154145359,41444317036736783,262144 --disable-features=msPdfOOUI,msSmartScreenProtection,msWebOOUI --variations-seed-version --pseudonymization-salt-handle=2364,i,15103892271319653501,16565240514764316226,4 --trace-process-track-uuid=3190708989122997041 --mojo-platform-channel-handle=2568 /prefetch:11 /pfhostedapp:a15512e6d26aeb60cf1bb2e48f623434a3eee148"
+    },
+    {
+      "Name": "msedgewebview2",
+      "Kind": "utility",
+      "ProcessId": 19364,
+      "ParentProcessId": 13160,
+      "PrivateBytes": 8146944,
+      "WorkingSetBytes": 22081536,
+      "CommandLine": "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.33\\msedgewebview2.exe\" --type=utility --utility-sub-type=storage.mojom.StorageService --lang=zh-CN --service-sandbox-type=service --noerrdialogs --user-data-dir=\"D:\\dev\\proj\\design\\TyporaReverse\\.test-runtime\\performance-smoke\\webview\\EBWebView\" --webview-exe-name=inkstone.exe --webview-exe-version=0.1.0 --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --startup-read-main-dll --metrics-shmem-handle=2928,i,11503329336071645815,6054129979156303888,524288 --field-trial-handle=2408,i,3013710941154145359,41444317036736783,262144 --disable-features=msPdfOOUI,msSmartScreenProtection,msWebOOUI --variations-seed-version --pseudonymization-salt-handle=2364,i,15103892271319653501,16565240514764316226,4 --trace-process-track-uuid=3190708990060038890 --mojo-platform-channel-handle=2412 /prefetch:13 /pfhostedapp:a15512e6d26aeb60cf1bb2e48f623434a3eee148"
+    },
+    {
+      "Name": "inkstone",
+      "Kind": "host",
+      "ProcessId": 50252,
+      "ParentProcessId": 6132,
+      "PrivateBytes": 6242304,
+      "WorkingSetBytes": 34062336,
+      "CommandLine": "\"D:\\dev\\proj\\design\\TyporaReverse\\src-tauri\\target\\release\\inkstone.exe\" \"D:\\dev\\proj\\design\\TyporaReverse\\.test-runtime\\performance-smoke\\workspace\\large-note.md\""
+    },
+    {
+      "Name": "msedgewebview2",
+      "Kind": "crashpad-handler",
+      "ProcessId": 30648,
+      "ParentProcessId": 13160,
+      "PrivateBytes": 2793472,
+      "WorkingSetBytes": 11460608,
+      "CommandLine": "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.33\\msedgewebview2.exe\" --type=crashpad-handler --user-data-dir=D:\\dev\\proj\\design\\TyporaReverse\\.test-runtime\\performance-smoke\\webview\\EBWebView /prefetch:4 /pfhostedapp:a15512e6d26aeb60cf1bb2e48f623434a3eee148 --monitor-self-annotation=ptype=crashpad-handler --user-stream-region=280,65568 --database=D:\\dev\\proj\\design\\TyporaReverse\\.test-runtime\\performance-smoke\\webview\\EBWebView\\Crashpad --metrics-dir=D:\\dev\\proj\\design\\TyporaReverse\\.test-runtime\\performance-smoke\\webview\\EBWebView --annotation=IsOfficialBuild=1 --annotation=channel= --annotation=chromium-version=158.0.8127.37 \"--annotation=exe=C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.33\\msedgewebview2.exe\" --annotation=plat=Win64 \"--annotation=prod=Edge WebView2\" --annotation=ver=158.0.4370.33 --initial-client-data=0x184,0x188,0x18c,0x160,0x194,0x7fff8e4d4650,0x7fff8e4d4660,0x7fff8e4d4670"
+    }
+  ],
+  "BackgroundProfile": true,
+  "BackgroundReductionPercent": 23.5,
+  "Background": {
+    "ProcessCount": 7,
+    "PrivateBytes": 311648256,
+    "WorkingSetBytes": 343822336,
+    "Processes": [
+      {
+        "Name": "msedgewebview2",
+        "Kind": "renderer",
+        "ProcessId": 9580,
+        "ParentProcessId": 13160,
+        "PrivateBytes": 143396864,
+        "WorkingSetBytes": 18857984,
+        "CommandLine": "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.33\\msedgewebview2.exe\" --type=renderer --noerrdialogs --user-data-dir=\"D:\\dev\\proj\\design\\TyporaReverse\\.test-runtime\\performance-smoke\\webview\\EBWebView\" --webview-exe-name=inkstone.exe --webview-exe-version=0.1.0 --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --autoplay-policy=no-user-gesture-required --video-capture-use-gpu-memory-buffer --lang=zh-CN --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=5 --ssd-no-pressure-read-main-dll --launch-time-ticks=1315977607939 --metrics-shmem-handle=4216,i,237696602805022349,13584903283366608294,1048576 --field-trial-handle=2408,i,3013710941154145359,41444317036736783,262144 --disable-features=msPdfOOUI,msSmartScreenProtection,msWebOOUI --variations-seed-version --pseudonymization-salt-handle=2364,i,15103892271319653501,16565240514764316226,4 --trace-process-track-uuid=3190708990997080739 --mojo-platform-channel-handle=4228 /pfhostedapp:a15512e6d26aeb60cf1bb2e48f623434a3eee148 /prefetch:1"
+      },
+      {
+        "Name": "msedgewebview2",
+        "Kind": "gpu-process",
+        "ProcessId": 6152,
+        "ParentProcessId": 13160,
+        "PrivateBytes": 89366528,
+        "WorkingSetBytes": 81666048,
+        "CommandLine": "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.33\\msedgewebview2.exe\" --type=gpu-process --gpu-recent-crash-count=0 --noerrdialogs --user-data-dir=\"D:\\dev\\proj\\design\\TyporaReverse\\.test-runtime\\performance-smoke\\webview\\EBWebView\" --webview-exe-name=inkstone.exe --webview-exe-version=0.1.0 --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --gpu-preferences=WAAAAAAAAABgAACBAAAAAAAAAAAAAGAAQAAAAAAAAAADAAAAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAoAAAAAAAAAAgAAAAAAAAAEAAAAAIAAAABAAAAAAAAAAgAAAAAAAAACAAAAAAAAAA= --startup-read-main-dll --metrics-shmem-handle=2224,i,11627942714880649834,14977005823197238092,262144 --field-trial-handle=2408,i,3013710941154145359,41444317036736783,262144 --disable-features=msPdfOOUI,msSmartScreenProtection,msWebOOUI --variations-seed-version --pseudonymization-salt-handle=2364,i,15103892271319653501,16565240514764316226,4 --trace-process-track-uuid=3190708988185955192 --mojo-platform-channel-handle=2308 /prefetch:2 /pfhostedapp:a15512e6d26aeb60cf1bb2e48f623434a3eee148"
+      },
+      {
+        "Name": "msedgewebview2",
+        "Kind": "browser",
+        "ProcessId": 13160,
+        "ParentProcessId": 50252,
+        "PrivateBytes": 48451584,
+        "WorkingSetBytes": 132157440,
+        "CommandLine": "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.33\\msedgewebview2.exe\" --embedded-browser-webview=1 --webview-exe-name=inkstone.exe --webview-exe-version=0.1.0 --user-data-dir=\"D:\\dev\\proj\\design\\TyporaReverse\\.test-runtime\\performance-smoke\\webview\\EBWebView\" --noerrdialogs --embedded-browser-webview-dpi-awareness=2 --autoplay-policy=no-user-gesture-required --disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection --lang=zh-CN --mojo-named-platform-channel-pipe=50252.19504.11775420202092931113 /pfhostedapp:a15512e6d26aeb60cf1bb2e48f623434a3eee148"
+      },
+      {
+        "Name": "msedgewebview2",
+        "Kind": "utility",
+        "ProcessId": 50856,
+        "ParentProcessId": 13160,
+        "PrivateBytes": 13348864,
+        "WorkingSetBytes": 43548672,
+        "CommandLine": "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.33\\msedgewebview2.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=zh-CN --service-sandbox-type=none --noerrdialogs --user-data-dir=\"D:\\dev\\proj\\design\\TyporaReverse\\.test-runtime\\performance-smoke\\webview\\EBWebView\" --webview-exe-name=inkstone.exe --webview-exe-version=0.1.0 --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --startup-read-main-dll --metrics-shmem-handle=2560,i,17774393929166788715,12727253515529297381,524288 --field-trial-handle=2408,i,3013710941154145359,41444317036736783,262144 --disable-features=msPdfOOUI,msSmartScreenProtection,msWebOOUI --variations-seed-version --pseudonymization-salt-handle=2364,i,15103892271319653501,16565240514764316226,4 --trace-process-track-uuid=3190708989122997041 --mojo-platform-channel-handle=2568 /prefetch:11 /pfhostedapp:a15512e6d26aeb60cf1bb2e48f623434a3eee148"
+      },
+      {
+        "Name": "msedgewebview2",
+        "Kind": "utility",
+        "ProcessId": 19364,
+        "ParentProcessId": 13160,
+        "PrivateBytes": 8146944,
+        "WorkingSetBytes": 22081536,
+        "CommandLine": "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.33\\msedgewebview2.exe\" --type=utility --utility-sub-type=storage.mojom.StorageService --lang=zh-CN --service-sandbox-type=service --noerrdialogs --user-data-dir=\"D:\\dev\\proj\\design\\TyporaReverse\\.test-runtime\\performance-smoke\\webview\\EBWebView\" --webview-exe-name=inkstone.exe --webview-exe-version=0.1.0 --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --startup-read-main-dll --metrics-shmem-handle=2928,i,11503329336071645815,6054129979156303888,524288 --field-trial-handle=2408,i,3013710941154145359,41444317036736783,262144 --disable-features=msPdfOOUI,msSmartScreenProtection,msWebOOUI --variations-seed-version --pseudonymization-salt-handle=2364,i,15103892271319653501,16565240514764316226,4 --trace-process-track-uuid=3190708990060038890 --mojo-platform-channel-handle=2412 /prefetch:13 /pfhostedapp:a15512e6d26aeb60cf1bb2e48f623434a3eee148"
+      },
+      {
+        "Name": "inkstone",
+        "Kind": "host",
+        "ProcessId": 50252,
+        "ParentProcessId": 6132,
+        "PrivateBytes": 6144000,
+        "WorkingSetBytes": 34054144,
+        "CommandLine": "\"D:\\dev\\proj\\design\\TyporaReverse\\src-tauri\\target\\release\\inkstone.exe\" \"D:\\dev\\proj\\design\\TyporaReverse\\.test-runtime\\performance-smoke\\workspace\\large-note.md\""
+      },
+      {
+        "Name": "msedgewebview2",
+        "Kind": "crashpad-handler",
+        "ProcessId": 30648,
+        "ParentProcessId": 13160,
+        "PrivateBytes": 2793472,
+        "WorkingSetBytes": 11456512,
+        "CommandLine": "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.33\\msedgewebview2.exe\" --type=crashpad-handler --user-data-dir=D:\\dev\\proj\\design\\TyporaReverse\\.test-runtime\\performance-smoke\\webview\\EBWebView /prefetch:4 /pfhostedapp:a15512e6d26aeb60cf1bb2e48f623434a3eee148 --monitor-self-annotation=ptype=crashpad-handler --user-stream-region=280,65568 --database=D:\\dev\\proj\\design\\TyporaReverse\\.test-runtime\\performance-smoke\\webview\\EBWebView\\Crashpad --metrics-dir=D:\\dev\\proj\\design\\TyporaReverse\\.test-runtime\\performance-smoke\\webview\\EBWebView --annotation=IsOfficialBuild=1 --annotation=channel= --annotation=chromium-version=158.0.8127.37 \"--annotation=exe=C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.33\\msedgewebview2.exe\" --annotation=plat=Win64 \"--annotation=prod=Edge WebView2\" --annotation=ver=158.0.4370.33 --initial-client-data=0x184,0x188,0x18c,0x160,0x194,0x7fff8e4d4650,0x7fff8e4d4660,0x7fff8e4d4670"
+      }
+    ],
+    "Minimized": true
+  },
+  "RestoredAfterBackground": {
+    "ProcessCount": 7,
+    "PrivateBytes": 370139136,
+    "WorkingSetBytes": 354553856,
+    "Processes": [
+      {
+        "Name": "msedgewebview2",
+        "Kind": "gpu-process",
+        "ProcessId": 6152,
+        "ParentProcessId": 13160,
+        "PrivateBytes": 146677760,
+        "WorkingSetBytes": 82939904,
+        "CommandLine": "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.33\\msedgewebview2.exe\" --type=gpu-process --gpu-recent-crash-count=0 --noerrdialogs --user-data-dir=\"D:\\dev\\proj\\design\\TyporaReverse\\.test-runtime\\performance-smoke\\webview\\EBWebView\" --webview-exe-name=inkstone.exe --webview-exe-version=0.1.0 --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --gpu-preferences=WAAAAAAAAABgAACBAAAAAAAAAAAAAGAAQAAAAAAAAAADAAAAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAoAAAAAAAAAAgAAAAAAAAAEAAAAAIAAAABAAAAAAAAAAgAAAAAAAAACAAAAAAAAAA= --startup-read-main-dll --metrics-shmem-handle=2224,i,11627942714880649834,14977005823197238092,262144 --field-trial-handle=2408,i,3013710941154145359,41444317036736783,262144 --disable-features=msPdfOOUI,msSmartScreenProtection,msWebOOUI --variations-seed-version --pseudonymization-salt-handle=2364,i,15103892271319653501,16565240514764316226,4 --trace-process-track-uuid=3190708988185955192 --mojo-platform-channel-handle=2308 /prefetch:2 /pfhostedapp:a15512e6d26aeb60cf1bb2e48f623434a3eee148"
+      },
+      {
+        "Name": "msedgewebview2",
+        "Kind": "renderer",
+        "ProcessId": 9580,
+        "ParentProcessId": 13160,
+        "PrivateBytes": 143564800,
+        "WorkingSetBytes": 27119616,
+        "CommandLine": "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.33\\msedgewebview2.exe\" --type=renderer --noerrdialogs --user-data-dir=\"D:\\dev\\proj\\design\\TyporaReverse\\.test-runtime\\performance-smoke\\webview\\EBWebView\" --webview-exe-name=inkstone.exe --webview-exe-version=0.1.0 --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --autoplay-policy=no-user-gesture-required --video-capture-use-gpu-memory-buffer --lang=zh-CN --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=5 --ssd-no-pressure-read-main-dll --launch-time-ticks=1315977607939 --metrics-shmem-handle=4216,i,237696602805022349,13584903283366608294,1048576 --field-trial-handle=2408,i,3013710941154145359,41444317036736783,262144 --disable-features=msPdfOOUI,msSmartScreenProtection,msWebOOUI --variations-seed-version --pseudonymization-salt-handle=2364,i,15103892271319653501,16565240514764316226,4 --trace-process-track-uuid=3190708990997080739 --mojo-platform-channel-handle=4228 /pfhostedapp:a15512e6d26aeb60cf1bb2e48f623434a3eee148 /prefetch:1"
+      },
+      {
+        "Name": "msedgewebview2",
+        "Kind": "browser",
+        "ProcessId": 13160,
+        "ParentProcessId": 50252,
+        "PrivateBytes": 48463872,
+        "WorkingSetBytes": 132345856,
+        "CommandLine": "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.33\\msedgewebview2.exe\" --embedded-browser-webview=1 --webview-exe-name=inkstone.exe --webview-exe-version=0.1.0 --user-data-dir=\"D:\\dev\\proj\\design\\TyporaReverse\\.test-runtime\\performance-smoke\\webview\\EBWebView\" --noerrdialogs --embedded-browser-webview-dpi-awareness=2 --autoplay-policy=no-user-gesture-required --disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection --lang=zh-CN --mojo-named-platform-channel-pipe=50252.19504.11775420202092931113 /pfhostedapp:a15512e6d26aeb60cf1bb2e48f623434a3eee148"
+      },
+      {
+        "Name": "msedgewebview2",
+        "Kind": "utility",
+        "ProcessId": 50856,
+        "ParentProcessId": 13160,
+        "PrivateBytes": 13348864,
+        "WorkingSetBytes": 43548672,
+        "CommandLine": "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.33\\msedgewebview2.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=zh-CN --service-sandbox-type=none --noerrdialogs --user-data-dir=\"D:\\dev\\proj\\design\\TyporaReverse\\.test-runtime\\performance-smoke\\webview\\EBWebView\" --webview-exe-name=inkstone.exe --webview-exe-version=0.1.0 --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --startup-read-main-dll --metrics-shmem-handle=2560,i,17774393929166788715,12727253515529297381,524288 --field-trial-handle=2408,i,3013710941154145359,41444317036736783,262144 --disable-features=msPdfOOUI,msSmartScreenProtection,msWebOOUI --variations-seed-version --pseudonymization-salt-handle=2364,i,15103892271319653501,16565240514764316226,4 --trace-process-track-uuid=3190708989122997041 --mojo-platform-channel-handle=2568 /prefetch:11 /pfhostedapp:a15512e6d26aeb60cf1bb2e48f623434a3eee148"
+      },
+      {
+        "Name": "msedgewebview2",
+        "Kind": "utility",
+        "ProcessId": 19364,
+        "ParentProcessId": 13160,
+        "PrivateBytes": 8146944,
+        "WorkingSetBytes": 22081536,
+        "CommandLine": "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.33\\msedgewebview2.exe\" --type=utility --utility-sub-type=storage.mojom.StorageService --lang=zh-CN --service-sandbox-type=service --noerrdialogs --user-data-dir=\"D:\\dev\\proj\\design\\TyporaReverse\\.test-runtime\\performance-smoke\\webview\\EBWebView\" --webview-exe-name=inkstone.exe --webview-exe-version=0.1.0 --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --startup-read-main-dll --metrics-shmem-handle=2928,i,11503329336071645815,6054129979156303888,524288 --field-trial-handle=2408,i,3013710941154145359,41444317036736783,262144 --disable-features=msPdfOOUI,msSmartScreenProtection,msWebOOUI --variations-seed-version --pseudonymization-salt-handle=2364,i,15103892271319653501,16565240514764316226,4 --trace-process-track-uuid=3190708990060038890 --mojo-platform-channel-handle=2412 /prefetch:13 /pfhostedapp:a15512e6d26aeb60cf1bb2e48f623434a3eee148"
+      },
+      {
+        "Name": "inkstone",
+        "Kind": "host",
+        "ProcessId": 50252,
+        "ParentProcessId": 6132,
+        "PrivateBytes": 7143424,
+        "WorkingSetBytes": 35061760,
+        "CommandLine": "\"D:\\dev\\proj\\design\\TyporaReverse\\src-tauri\\target\\release\\inkstone.exe\" \"D:\\dev\\proj\\design\\TyporaReverse\\.test-runtime\\performance-smoke\\workspace\\large-note.md\""
+      },
+      {
+        "Name": "msedgewebview2",
+        "Kind": "crashpad-handler",
+        "ProcessId": 30648,
+        "ParentProcessId": 13160,
+        "PrivateBytes": 2793472,
+        "WorkingSetBytes": 11456512,
+        "CommandLine": "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.33\\msedgewebview2.exe\" --type=crashpad-handler --user-data-dir=D:\\dev\\proj\\design\\TyporaReverse\\.test-runtime\\performance-smoke\\webview\\EBWebView /prefetch:4 /pfhostedapp:a15512e6d26aeb60cf1bb2e48f623434a3eee148 --monitor-self-annotation=ptype=crashpad-handler --user-stream-region=280,65568 --database=D:\\dev\\proj\\design\\TyporaReverse\\.test-runtime\\performance-smoke\\webview\\EBWebView\\Crashpad --metrics-dir=D:\\dev\\proj\\design\\TyporaReverse\\.test-runtime\\performance-smoke\\webview\\EBWebView --annotation=IsOfficialBuild=1 --annotation=channel= --annotation=chromium-version=158.0.8127.37 \"--annotation=exe=C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.33\\msedgewebview2.exe\" --annotation=plat=Win64 \"--annotation=prod=Edge WebView2\" --annotation=ver=158.0.4370.33 --initial-client-data=0x184,0x188,0x18c,0x160,0x194,0x7fff8e4d4650,0x7fff8e4d4660,0x7fff8e4d4670"
+      }
+    ]
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "product": "Inkstone",
+  "version": "0.1.0",
+  "target": "windows-x86_64",
+  "status": "release-built",
+  "generatedAt": "2026-11-27T12:54:44.6442418Z",
+  "artifacts": {
+    "executable": {
+      "path": "D:\\dev\\proj\\design\\TyporaReverse\\src-tauri\\target\\release\\inkstone.exe",
+      "bytes": 13751296,
+      "sha256": "1253794CA0605D7EDE2198D3ED228F5D6378E09CAA176BA3C6E218F1E6948437"
+    },
+    "installer": {
+      "path": "D:\\dev\\proj\\design\\TyporaReverse\\src-tauri\\target\\release\\bundle\\nsis\\Inkstone_0.1.0_x64-setup.exe",
+      "bytes": 9655314,
+      "sha256": "E6BE0703473AB58F3EA20BB6D2B01629299CD92EA83750D6FE258E528021B329"
+    }
+  },
+  "verification": {
+    "unitAndStatic": {
+      "frontendTestFiles": 13,
+      "frontendTests": 58,
+      "rustTests": 37,
+      "uiEmojiScannedFiles": 64,
+      "typescriptBuild": true,
+      "rustfmt": true,
+      "clippyWarningsDenied": true
+    },
+    "dependencyAudit": {
+      "command": "npm audit --omit=dev",
+      "productionVulnerabilities": 0
+    },
+    "runtimeUi": {
+      "evidence": "docs/runtime-ui-latest.json",
+      "checksPassed": 93,
+      "checksTotal": 93,
+      "editorReadyMs": 917,
+      "typingP95Ms": 14.2,
+      "executableSha256": "1253794CA0605D7EDE2198D3ED228F5D6378E09CAA176BA3C6E218F1E6948437"
+    },
+    "runtimeSmoke": {
+      "startupMilliseconds": 146.6,
+      "rootPrivateBytes": 6406144,
+      "rootWorkingSetBytes": 33939456,
+      "mainWindowTitle": "Inkstone"
+    },
+    "performance": {
+      "evidence": "docs/performance-latest.json",
+      "startupMilliseconds": 124.6,
+      "documentBytes": 1003079,
+      "rootPrivateBytes": 7401472,
+      "rootWorkingSetBytes": 34807808,
+      "treePrivateBytes": 388284416,
+      "treeWorkingSetBytes": 504647680,
+      "processCount": 7
+    },
+    "installer": {
+      "evidence": "docs/installer-smoke-latest.json",
+      "status": "skipped",
+      "reason": "Existing Inkstone user installation would be overwritten.",
+      "existingInstallLocation": "D:\\dev\\tools\\md\\Inkstone",
+      "installerSha256": "E6BE0703473AB58F3EA20BB6D2B01629299CD92EA83750D6FE258E528021B329"
+    },
+    "parity": {
+      "implementedItems": 92,
+      "deliberateScopeBoundaries": 7,
+      "matrix": "docs/parity-matrix.md"
+    }
+  },
+  "scope": {
+    "languages": [
+      "zh-CN",
+      "en-US"
+    ],
+    "installMode": "currentUser",
+    "telemetry": false,
+    "cloudSync": false,
+    "activation": false,
+    "automaticUpdates": false,
+    "uiChromeEmoji": false
+  }
+}

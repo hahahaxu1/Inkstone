@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180" role="img" aria-labelledby="title desc">
+  <title id="title">Inkstone test plate</title>
+  <desc id="desc">A neutral geometric mark used only by deterministic editor fixtures.</desc>
+  <rect width="320" height="180" fill="#f7f4ed"/>
+  <path d="M0 142 92 62l61 56 50-43 117 82v23H0Z" fill="#dfe7e1"/>
+  <circle cx="244" cy="48" r="24" fill="#fffdf8" stroke="#9a7e51" stroke-width="2"/>
+  <path d="M34 36h72M34 49h45" stroke="#23221f" stroke-width="3" stroke-linecap="round"/>
+  <rect x="1" y="1" width="318" height="178" fill="none" stroke="#d7d1c4"/>
+</svg>

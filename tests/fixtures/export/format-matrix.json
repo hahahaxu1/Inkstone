@@ -1,0 +1,20 @@
+{
+  "fixture": "tests/fixtures/markdown/comprehensive.md",
+  "reference": "Typora 1.13.4 on Windows",
+  "formats": [
+    { "id": "html", "extension": "html", "needsPandoc": false, "assertions": ["inline styles", "outline anchors", "safe HTML", "math SVG", "mermaid SVG"] },
+    { "id": "html-plain", "extension": "html", "needsPandoc": false, "assertions": ["semantic HTML", "no editor theme CSS"] },
+    { "id": "pdf", "extension": "pdf", "needsPandoc": false, "assertions": ["A4 page count", "background preserved", "heading bookmarks", "math and diagrams present"] },
+    { "id": "pdf-pandoc", "extension": "pdf", "needsPandoc": true, "assertions": ["selected engine", "template applied", "conversion exit code"] },
+    { "id": "image", "extension": "png", "needsPandoc": false, "assertions": ["full block range", "expected width", "no clipped content"] },
+    { "id": "docx", "extension": "docx", "needsPandoc": true, "assertions": ["reference document applied", "headings", "table", "footnote"] },
+    { "id": "odt", "extension": "odt", "needsPandoc": true, "assertions": ["headings", "table", "footnote"] },
+    { "id": "rtf", "extension": "rtf", "needsPandoc": true, "assertions": ["headings", "inline formatting"] },
+    { "id": "epub", "extension": "epub", "needsPandoc": true, "assertions": ["metadata", "chapters", "images"] },
+    { "id": "latex", "extension": "tex", "needsPandoc": true, "assertions": ["math preserved", "table", "footnote"] },
+    { "id": "wiki", "extension": "wiki", "needsPandoc": true, "assertions": ["headings", "links"] },
+    { "id": "rst", "extension": "rst", "needsPandoc": true, "assertions": ["headings", "table"] },
+    { "id": "textile", "extension": "textile", "needsPandoc": true, "assertions": ["headings", "inline formatting"] },
+    { "id": "opml", "extension": "opml", "needsPandoc": true, "assertions": ["heading hierarchy"] }
+  ]
+}
