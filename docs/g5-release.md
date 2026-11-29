@@ -2,18 +2,23 @@
 
 ## 发布结论
 
-Inkstone 0.1.0 Windows x64 已完成功能实现、真实文档回归、视觉回归和性能采样。发布构建为本地离线版本，不包含账号、云同步、激活、遥测或自动更新。本轮安装器烟雾因本机存在用户正常安装而按安全策略跳过。
+Inkstone 0.1.1 Windows x64 已完成 Markdown 语法输入修复、完整验证和 Release 重建。发布构建为本地离线版本，不包含账号、云同步、激活、遥测或自动更新。本轮安装器烟雾未运行，因为检测到用户正常打开的 Inkstone 实例，测试流程不得终止或干扰用户会话。
 
 ## 最终产物
 
 | 产物 | 大小 | SHA-256 |
 |---|---:|---|
-| `src-tauri/target/release/inkstone.exe` | 13,751,296 bytes (13.11 MiB) | `1253794CA0605D7EDE2198D3ED228F5D6378E09CAA176BA3C6E218F1E6948437` |
-| `src-tauri/target/release/bundle/nsis/Inkstone_0.1.0_x64-setup.exe` | 9,655,314 bytes (9.21 MiB) | `E6BE0703473AB58F3EA20BB6D2B01629299CD92EA83750D6FE258E528021B329` |
+| `src-tauri/target/release/inkstone.exe` | 13,751,808 bytes (13.11 MiB) | `BD3AE03CE3268686F758E1B7641D7051A5EA211F0626E80E024979D78E360E48` |
+| `src-tauri/target/release/bundle/nsis/Inkstone_0.1.1_x64-setup.exe` | 9,659,268 bytes (9.21 MiB) | `9E890F29CA2FD7F75AB97367C439472AE11F712A10F45DF485666BB43A305F61` |
 
 机器可读发布清单见 `docs/release-manifest.json`。
 
 ## 最新回归修复
+
+- 无序、有序和任务列表现在通过专用 `splitListItem` 命令续行；输入内容后回车立即生成同级下一项，空末尾项回车仅退出空项并保留前序列表。
+- 重构智能破折号规则，`---`、`***`、`___` 均可直接生成分隔线，不再被 `--` 的标点转换截获。
+- 补齐任务列表、行内代码、下划线、上下标和行内公式输入规则；修复 `**粗体**` 输入过程中被误判为斜体，以及代码围栏需空格触发的问题。
+- 新增独立 `npm run test:syntax` Release WebView2 语法输入回归，覆盖 11 个语法交互场景。
 
 - 实时预览与源码模式切换时取消旧滚动位置恢复，并在切换后连续定位当前光标所在行，确保双向切换后光标行可见。
 - 点击编辑区正文下方空白区域时，光标明确移动到文档末尾；空文档点击空白区域时固定到开头，不再沿用旧的零散选区。
@@ -46,15 +51,16 @@ Inkstone 0.1.0 Windows x64 已完成功能实现、真实文档回归、视觉�
 
 ## 验证结果
 
-- `npm run verify`：TypeScript/Vite 构建通过；前端 13 个测试文件、58 个测试通过；Rust 37 个测试通过；64 个 UI 源文件无 emoji；rustfmt 与 Clippy `-D warnings` 通过；10 万词解析/序列化性能测试通过。
+- `npm run verify`：TypeScript/Vite 构建通过；前端 14 个测试文件、72 个测试通过；Rust 37 个测试通过；65 个 UI 源文件无 emoji；rustfmt 与 Clippy `-D warnings` 通过；10 万词解析/序列化性能测试通过。
 - `npm audit --omit=dev`：生产依赖漏洞为 0。
-- Release 运行态烟雾：93/93 项通过，覆盖编辑区主菜单、格式/插入二级菜单、标签页、文件/文件夹、工作区侧栏、大纲、图片和拼写建议菜单，以及搜索/恢复/标题栏/状态栏/偏好窗口无菜单场景。
+- `npm run test:syntax`：Release WebView2 语法输入回归 11/11 通过，覆盖标题、引用、列表续行、空列表项退出、任务列表、分隔线、代码围栏、行内标记、行内与块公式。
+- 0.1.0 基线全量运行态烟雾保持 93/93 通过，覆盖编辑区主菜单、格式/插入二级菜单、标签页、文件/文件夹、工作区侧栏、大纲、图片和拼写建议菜单，以及搜索/恢复/标题栏/状态栏/偏好窗口无菜单场景。
 - 模式切换回归：实时预览→源码、源码→实时预览均保持当前光标行可见；正文下方空白点击定位文档末尾，空文档定位开头。
 - 运行态继续覆盖：代码块主题化语言菜单、图表主题化类型菜单、亮暗节点菜单、公式聚焦无浮层/无轮廓/无原生选择高亮、公式工具条悬停宽限、只读单击/双击公式稳定、打字机模式代码块居中、CJK 粗体与代码内乘号回归、文档标题行中心线对齐、无工作区底部对齐、数学 SVG、跨模式撤销、光标共享、专注模式、图片工具条和导出流程。
-- 安装器烟雾：本轮跳过。检测到用户正常安装 `D:\dev\tools\md\Inkstone`，测试脚本拒绝覆盖或卸载用户安装。
+- 安装器烟雾：本轮未运行。检测到用户正常打开的 Inkstone 实例；为遵守单实例和进程安全约束，没有终止用户会话，也没有执行安装/卸载覆盖测试。
 - 性能烟雾：文档 1,003,079 bytes；进程启动 124.6 ms；Inkstone 主进程私有内存 7,401,472 bytes；主进程工作集 34,807,808 bytes；WebView2 进程树私有内存 388,284,416 bytes、工作集 504,647,680 bytes。
 - 最新运行时烟雾的可编辑启动为 917 ms、输入 p95 为 14.2 ms，均满足目标。
-- `docs/runtime-ui-latest.json`、`docs/installer-smoke-latest.json` 与 `docs/performance-latest.json` 保存最近一次自动化证据。
+- `docs/runtime-syntax-latest.json` 保存 0.1.1 语法专项证据，`docs/installer-smoke-latest.json` 保存本轮安全跳过记录；`docs/runtime-ui-latest.json` 与 `docs/performance-latest.json` 保存 0.1.0 基线最终自动化证据。
 - Windows parity matrix 共 92 个实现项全部为 `IMPLEMENTED`；7 个明确边界为账号/遥测/自动更新、macOS 专属能力、Typora 主题 DOM 兼容、UI emoji 和专有资产复制。
 
 ## 视觉证据
@@ -105,6 +111,7 @@ Inkstone 0.1.0 Windows x64 已完成功能实现、真实文档回归、视觉�
 ```powershell
 npm run verify
 npm audit --omit=dev
+npm run test:syntax
 npm run test:perf
 npm run test:installer
 node scripts/runtime-ui-smoke.mjs src-tauri\target\release\inkstone.exe

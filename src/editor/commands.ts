@@ -1,10 +1,11 @@
-import { baseKeymap, lift, setBlockType, toggleMark, wrapIn } from 'prosemirror-commands';
-import { emDash, ellipsis, InputRule, inputRules, smartQuotes, textblockTypeInputRule, wrappingInputRule } from 'prosemirror-inputrules';
+import { baseKeymap, chainCommands, lift, setBlockType, toggleMark, wrapIn } from 'prosemirror-commands';
+import { ellipsis, InputRule, inputRules, smartQuotes, textblockTypeInputRule, wrappingInputRule } from 'prosemirror-inputrules';
 import { redo, undo } from 'prosemirror-history';
 import { keymap } from 'prosemirror-keymap';
 import type { MarkType, Node as PMNode, NodeType } from 'prosemirror-model';
+import { TextSelection } from 'prosemirror-state';
 import type { Command, EditorState } from 'prosemirror-state';
-import { liftListItem, sinkListItem, wrapInList } from 'prosemirror-schema-list';
+import { liftListItem, sinkListItem, splitListItem, wrapInList } from 'prosemirror-schema-list';
 import { addColumnAfter, addColumnBefore, addRowAfter, addRowBefore, deleteColumn, deleteRow, deleteTable } from 'prosemirror-tables';
 import { markTypes, nodeTypes } from './schema';
 
@@ -82,6 +83,31 @@ export const toggleTaskList: Command = (state, dispatch) => {
     transaction.setNodeMarkup(item.pos, undefined, { ...item.node.attrs, checked: false });
   }
   dispatch(transaction);
+  return true;
+};
+
+export const splitListItemOnEnter: Command = (state, dispatch) => {
+  const item = findParent(state, nodeTypes.list_item, true);
+  const checked = item?.node.attrs.checked as boolean | null | undefined;
+  const itemAttrs = checked !== null && checked !== undefined ? { checked: false } : undefined;
+  return splitListItem(nodeTypes.list_item, itemAttrs)(state, dispatch);
+};
+
+export const convertFencedCodeBlockOnEnter: Command = (state, dispatch) => {
+  if (!state.selection.empty) return false;
+  const { $from } = state.selection;
+  if (!$from.parent.isTextblock || $from.parent.type.spec.code) return false;
+  if ($from.parentOffset !== $from.parent.content.size) return false;
+  const match = /^ {0,3}(?:```|~~~)([a-zA-Z0-9+#._-]*)$/.exec($from.parent.textContent);
+  if (!match) return false;
+  if (!dispatch) return true;
+
+  const from = $from.before();
+  const to = $from.after();
+  const block = nodeTypes.code_block.create({ language: match[1] });
+  const transaction = state.tr.replaceWith(from, to, block);
+  transaction.setSelection(TextSelection.near(transaction.doc.resolve(from + 1)));
+  dispatch(transaction.scrollIntoView());
   return true;
 };
 
@@ -197,6 +223,7 @@ export function tableCommands() {
 
 export function inkstoneKeymap(): ReturnType<typeof keymap> {
   return keymap({
+    Enter: chainCommands(convertFencedCodeBlockOnEnter, splitListItemOnEnter),
     'Mod-b': toggleBold,
     'Mod-i': toggleItalic,
     'Mod-u': toggleUnderline,
@@ -224,18 +251,55 @@ export function inkstoneKeymap(): ReturnType<typeof keymap> {
   });
 }
 
-function markInputRule(pattern: RegExp, markType: MarkType): InputRule {
-  return new InputRule(pattern, (state, match, start, end) => {
-    const transaction = state.tr;
-    const full = match[0];
-    const content = match[1] ?? '';
+function markInputRule(
+  pattern: RegExp,
+  markType: MarkType,
+  contentGroup = 1,
+  openLength = 1,
+  closeLength = openLength
+): InputRule {
+  return new InputRule(pattern, (state, match, start, end, text) => {
+    const content = match[contentGroup] ?? '';
     if (!content) return null;
-    const contentStart = start + full.indexOf(content);
-    const openLength = contentStart - start;
-    const closeLength = full.length - openLength - content.length;
-    transaction.delete(end - closeLength, end);
+    const existingCloseLength = Math.max(0, closeLength - Math.min(text.length, closeLength));
+    const transaction = state.tr;
+    if (existingCloseLength > 0) transaction.delete(end - existingCloseLength, end);
     transaction.delete(start, start + openLength);
     transaction.addMark(start, start + content.length, markType.create());
+    return transaction;
+  });
+}
+
+function inlineNodeInputRule(
+  pattern: RegExp,
+  createNode: (content: string) => PMNode,
+  contentGroup = 1
+): InputRule {
+  return new InputRule(pattern, (state, match, start, end) => {
+    const content = match[contentGroup] ?? '';
+    if (!content) return null;
+    return state.tr.delete(start, end).replaceSelectionWith(createNode(content));
+  });
+}
+
+function taskListInputRule(): InputRule {
+  return new InputRule(/^\[([ xX])\]\s$/, (state, match, start, end) => {
+    const item = findParent(state, nodeTypes.list_item, true);
+    if (!item) return null;
+    return state.tr.delete(start, end).setNodeMarkup(item.pos, undefined, {
+      ...item.node.attrs,
+      checked: match[1].toLowerCase() === 'x'
+    });
+  });
+}
+
+function smartEmDashInputRule(): InputRule {
+  return new InputRule(/(^|[^-])--([^-])$/, (state, match, start) => {
+    const prefix = match[1] ?? '';
+    const suffix = match[2] ?? '';
+    const dashStart = start + prefix.length;
+    const transaction = state.tr.replaceWith(dashStart, dashStart + 2, state.schema.text('—'));
+    if (suffix) transaction.insertText(suffix, dashStart + 1);
     return transaction;
   });
 }
@@ -247,19 +311,23 @@ export function inkstoneInputRules(smartPunctuation = true): ReturnType<typeof i
       wrappingInputRule(/^\s*>\s$/, nodeTypes.blockquote),
       wrappingInputRule(/^\s*([-+*])\s$/, nodeTypes.bullet_list),
       wrappingInputRule(/^\s*(\d+)\.\s$/, nodeTypes.ordered_list, (match) => ({ order: Number(match[1]) })),
-      textblockTypeInputRule(/^```([a-zA-Z0-9+#._-]*)\s$/, nodeTypes.code_block, (match) => ({ language: match[1] })),
+      taskListInputRule(),
       new InputRule(/^\$\$$/, (state, _match, start, end) => state.tr.delete(start, end).replaceSelectionWith(nodeTypes.math_block.create({ text: '' }))),
-      new InputRule(/^---$/, (state, _match, start, end) => state.tr.delete(start, end).replaceSelectionWith(nodeTypes.horizontal_rule.create())),
-      markInputRule(/(?:\*\*|__)(.+)(?:\*\*|__)$/, markTypes.strong),
-      markInputRule(/(?:\*|_)(.+)(?:\*|_)$/, markTypes.em),
-      markInputRule(/==(.+)==$/, markTypes.highlight),
-      markInputRule(/~~(.+)~~$/, markTypes.strike),
-      ...(smartPunctuation ? [emDash, ellipsis, ...smartQuotes] : [])
+      new InputRule(/^ {0,3}(?:(?:-[ \t]*){3,}|(?:\*[ \t]*){3,}|(?:_[ \t]*){3,})$/, (state, _match, start, end) =>
+        state.tr.delete(start, end).replaceSelectionWith(nodeTypes.horizontal_rule.create())
+      ),
+      inlineNodeInputRule(/(?<!\\)\$(?=\S)([^$\n]*\S)\$$/, (content) => nodeTypes.math_inline.create({ text: content })),
+      markInputRule(/(\*\*|__)(?=\S)(.+?)(?<=\S)\1$/, markTypes.strong, 2, 2, 2),
+      markInputRule(/(?<!\\)(?<![*_])([*_])(?=\S)(?!\1)(.+?)(?<=\S)\1(?![*_])$/, markTypes.em, 2),
+      markInputRule(/(~~)(?=\S)(.+?)(?<=\S)\1$/, markTypes.strike, 2, 2, 2),
+      markInputRule(/(==)(?=\S)(.+?)(?<=\S)\1$/, markTypes.highlight, 2, 2, 2),
+      markInputRule(/(?<!\\)(?<!`)(`)(?=\S)(?!`)([^`\n]*\S)`(?!`)$/, markTypes.code, 2),
+      markInputRule(/(<u>)(?=\S)(.+?)(?<=\S)(<\/u>)$/i, markTypes.underline, 2, 3, 4),
+      markInputRule(/(?<!\\)(?<!~)~(?=\S)(?!~)([^~\n]*\S)~(?![~])$/, markTypes.subscript),
+      markInputRule(/(?<!\\)(?<!\^)\^(?=\S)(?!\^)([^^\n]*\S)\^(?!\^)$/, markTypes.superscript),
+      ...(smartPunctuation ? [smartEmDashInputRule(), ellipsis, ...smartQuotes] : [])
     ]
   });
 }
 
 export const baseKeymapPlugin = keymap(baseKeymap);
-
-
-

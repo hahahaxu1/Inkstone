@@ -202,7 +202,7 @@ export function TitleBar() {
       id: 'help',
       labelKey: 'menu.help',
       items: [
-        { label: 'Inkstone 0.1.0', disabled: true },
+        { label: 'Inkstone 0.1.1', disabled: true },
         { label: isTauriLike() ? `WebView2 · ${activeTab?.title ?? t('command.new')}` : 'Browser preview', disabled: true }
       ]
     }

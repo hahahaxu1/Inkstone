@@ -185,6 +185,5 @@ themes/
 
 ## 平台范围
 
-- 当前目标平台为 Windows x64。
-- 不提供 macOS 专属能力、Typora CSS/DOM 兼容或品牌资产复制。
-- Inkstone 使用原创界面与主题协议，并按行为兼容常见 Markdown 编辑工作流。
+* 当前目标平台为 Windows x64。
+* Inkstone 使用原创界面与主题协议，并按行为兼容常见 Markdown 编辑工作流。

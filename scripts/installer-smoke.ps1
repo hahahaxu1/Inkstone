@@ -20,7 +20,7 @@ function Get-Sha256Hex([string]$Path) {
 }
 $workspace = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 if (-not $Installer) {
-  $Installer = Join-Path $workspace 'src-tauri\target\release\bundle\nsis\Inkstone_0.1.0_x64-setup.exe'
+  $Installer = Join-Path $workspace 'src-tauri\target\release\bundle\nsis\Inkstone_0.1.1_x64-setup.exe'
 }
 if (-not (Test-Path -LiteralPath $Installer)) { throw "Installer was not found: $Installer" }
 $existing = Get-ChildItem 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall' -ErrorAction SilentlyContinue |

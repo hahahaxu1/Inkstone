@@ -1,0 +1,63 @@
+{
+  "generatedAt": "2026-11-29T05:00:06.883Z",
+  "executable": "D:\\dev\\proj\\design\\TyporaReverse\\src-tauri\\target\\release\\inkstone.exe",
+  "checksPassed": 11,
+  "checksTotal": 11,
+  "checks": [
+    {
+      "name": "heading-input-rule",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "blockquote-input-rule",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "bullet-enter-continues",
+      "value": true,
+      "detail": "{\"count\":2,\"first\":\"first\",\"second\":\"\"}"
+    },
+    {
+      "name": "bullet-empty-enter-preserves-list",
+      "value": true,
+      "detail": "{\"count\":1,\"first\":\"first\",\"lastTag\":\"P\",\"lastText\":\"\"}"
+    },
+    {
+      "name": "ordered-enter-continues",
+      "value": true,
+      "detail": "{\"count\":2,\"first\":\"first\",\"second\":\"\"}"
+    },
+    {
+      "name": "task-enter-continues",
+      "value": true,
+      "detail": "{\"count\":2,\"checked\":2,\"secondChecked\":false,\"secondText\":\"\"}"
+    },
+    {
+      "name": "horizontal-rule-syntax",
+      "value": true,
+      "detail": "{\"present\":true,\"text\":\"\",\"emDash\":false}"
+    },
+    {
+      "name": "inline-syntax-input-rules",
+      "value": true,
+      "detail": "{\"strong\":1,\"em\":1,\"strike\":2,\"mark\":2,\"sub\":2,\"sup\":2,\"code\":1}"
+    },
+    {
+      "name": "inline-math-input-rule",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "block-math-input-rule",
+      "value": true,
+      "detail": ""
+    },
+    {
+      "name": "fenced-code-enter",
+      "value": true,
+      "detail": "{\"present\":true,\"language\":\"typescript\"}"
+    }
+  ]
+}

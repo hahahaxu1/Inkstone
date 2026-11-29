@@ -1,6 +1,6 @@
 {
   "name": "inkstone",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "Inkstone Windows Markdown editor",
@@ -16,6 +16,7 @@
     "tauri:windows": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\tauri.ps1",
     "test:runtime": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\runtime-smoke.ps1",
     "test:ui": "node scripts/runtime-ui-smoke.mjs",
+    "test:syntax": "node scripts/runtime-syntax-smoke.mjs",
     "test:perf": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\performance-smoke.ps1",
     "test:memory": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\performance-smoke.ps1 -BackgroundProfile -OutputPath docs\\memory-background-latest.json",
     "test:installer": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\installer-smoke.ps1"
