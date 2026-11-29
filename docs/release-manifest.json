@@ -3,7 +3,7 @@
   "version": "0.1.1",
   "target": "windows-x86_64",
   "status": "release-built",
-  "generatedAt": "2026-11-29T05:17:43.5240659Z",
+  "generatedAt": "2026-11-29T05:21:04.0580352Z",
   "artifacts": {
     "executable": {
       "path": "D:\\dev\\proj\\design\\TyporaReverse\\src-tauri\\target\\release\\inkstone.exe",
@@ -43,18 +43,27 @@
       "evidence": "docs/runtime-syntax-latest.json",
       "checksPassed": 11,
       "checksTotal": 11,
-      "note": "Validated on the same source tree before final packaging; final artifact version metadata was separately verified."
+      "executableSha256": "BD3AE03CE3268686F758E1B7641D7051A5EA211F0626E80E024979D78E360E48",
+      "note": "Validated against the final 0.1.1 Release executable."
+    },
+    "runtimeSmoke": {
+      "startupMilliseconds": 144.1,
+      "rootPrivateBytes": 6590464,
+      "rootWorkingSetBytes": 34263040,
+      "mainWindowTitle": "Inkstone"
     },
     "runtimeUi": {
       "status": "baseline-only",
       "evidence": "docs/runtime-ui-latest.json",
       "checksPassed": 93,
       "checksTotal": 93,
-      "note": "0.1.0 baseline evidence. The final 0.1.1 executable was not relaunched while a user-owned Inkstone instance was active."
+      "note": "0.1.0 baseline evidence. The final 0.1.1 executable is separately covered by runtimeSyntax and runtimeSmoke."
     },
     "installer": {
-      "status": "not-run",
-      "reason": "A user-owned Inkstone instance was active; installer and single-instance smoke testing would interrupt the user session."
+      "status": "skipped",
+      "reason": "Existing Inkstone 0.1.0 installation would be overwritten.",
+      "existingInstallLocation": "D:\\dev\\tools\\md\\Inkstone",
+      "installerSha256": "9E890F29CA2FD7F75AB97367C439472AE11F712A10F45DF485666BB43A305F61"
     },
     "parity": {
       "implementedItems": 92,
