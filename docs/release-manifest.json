@@ -1,29 +1,29 @@
 {
   "product": "Inkstone",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "target": "windows-x86_64",
   "status": "release-built",
-  "generatedAt": "2026-11-29T05:21:04.0580352Z",
+  "generatedAt": "2026-12-26T08:51:28.2029513Z",
   "artifacts": {
     "executable": {
       "path": "D:\\dev\\proj\\design\\TyporaReverse\\src-tauri\\target\\release\\inkstone.exe",
-      "bytes": 13751808,
-      "sha256": "BD3AE03CE3268686F758E1B7641D7051A5EA211F0626E80E024979D78E360E48",
-      "fileVersion": "0.1.1",
-      "productVersion": "0.1.1"
+      "bytes": 13752832,
+      "sha256": "3657E4A6309B26CF727986A967D87550C82DDF2B2BDA34357021B70CCD5C9505",
+      "fileVersion": "0.1.2",
+      "productVersion": "0.1.2"
     },
     "installer": {
-      "path": "D:\\dev\\proj\\design\\TyporaReverse\\src-tauri\\target\\release\\bundle\\nsis\\Inkstone_0.1.1_x64-setup.exe",
-      "bytes": 9659268,
-      "sha256": "9E890F29CA2FD7F75AB97367C439472AE11F712A10F45DF485666BB43A305F61",
-      "fileVersion": "0.1.1",
-      "productVersion": "0.1.1"
+      "path": "D:\\dev\\proj\\design\\TyporaReverse\\src-tauri\\target\\release\\bundle\\nsis\\Inkstone_0.1.2_x64-setup.exe",
+      "bytes": 9658721,
+      "sha256": "037E0F231D6320B089A6541B15A13FD9E5FFF7714CF86369C1A8F9ADE2874207",
+      "fileVersion": "0.1.2",
+      "productVersion": "0.1.2"
     }
   },
   "verification": {
     "unitAndStatic": {
       "frontendTestFiles": 14,
-      "frontendTests": 72,
+      "frontendTests": 81,
       "rustTests": 37,
       "uiEmojiScannedFiles": 65,
       "typescriptBuild": true,
@@ -36,34 +36,32 @@
     },
     "releaseBuild": {
       "status": "built",
-      "executableVersion": "0.1.1",
-      "installerVersion": "0.1.1"
+      "executableVersion": "0.1.2",
+      "installerVersion": "0.1.2"
     },
     "runtimeSyntax": {
       "evidence": "docs/runtime-syntax-latest.json",
-      "checksPassed": 11,
-      "checksTotal": 11,
-      "executableSha256": "BD3AE03CE3268686F758E1B7641D7051A5EA211F0626E80E024979D78E360E48",
-      "note": "Validated against the final 0.1.1 Release executable."
+      "checksPassed": 13,
+      "checksTotal": 13,
+      "validatedExecutableSha256": "AC8B64FE0C07BCA1FE2E46FB19560926D579BF5FF79C3BF17536C19461A6CFB5",
+      "note": "Validated in WebView2 on an isolated debug build from the same 0.1.2 source tree with a runtime-only identifier override, because a user-owned installed Inkstone instance held the default single-instance lock."
     },
     "runtimeSmoke": {
-      "startupMilliseconds": 144.1,
-      "rootPrivateBytes": 6590464,
-      "rootWorkingSetBytes": 34263040,
-      "mainWindowTitle": "Inkstone"
+      "status": "not-rerun",
+      "note": "A user-owned installed Inkstone instance was active; the final 0.1.2 Release executable version metadata and SHA-256 were verified."
     },
     "runtimeUi": {
       "status": "baseline-only",
       "evidence": "docs/runtime-ui-latest.json",
       "checksPassed": 93,
       "checksTotal": 93,
-      "note": "0.1.0 baseline evidence. The final 0.1.1 executable is separately covered by runtimeSyntax and runtimeSmoke."
+      "note": "0.1.0 baseline evidence."
     },
     "installer": {
       "status": "skipped",
       "reason": "Existing Inkstone 0.1.0 installation would be overwritten.",
       "existingInstallLocation": "D:\\dev\\tools\\md\\Inkstone",
-      "installerSha256": "9E890F29CA2FD7F75AB97367C439472AE11F712A10F45DF485666BB43A305F61"
+      "installerSha256": "037E0F231D6320B089A6541B15A13FD9E5FFF7714CF86369C1A8F9ADE2874207"
     },
     "parity": {
       "implementedItems": 92,

@@ -3,8 +3,8 @@ import { ellipsis, InputRule, inputRules, smartQuotes, textblockTypeInputRule, w
 import { redo, undo } from 'prosemirror-history';
 import { keymap } from 'prosemirror-keymap';
 import type { MarkType, Node as PMNode, NodeType } from 'prosemirror-model';
-import { TextSelection } from 'prosemirror-state';
-import type { Command, EditorState } from 'prosemirror-state';
+import { AllSelection, NodeSelection, Selection, TextSelection } from 'prosemirror-state';
+import type { Command, EditorState, Transaction } from 'prosemirror-state';
 import { liftListItem, sinkListItem, splitListItem, wrapInList } from 'prosemirror-schema-list';
 import { addColumnAfter, addColumnBefore, addRowAfter, addRowBefore, deleteColumn, deleteRow, deleteTable } from 'prosemirror-tables';
 import { markTypes, nodeTypes } from './schema';
@@ -221,9 +221,52 @@ export function tableCommands() {
   };
 }
 
+export function leaveNode(position: number, nodeSize: number, direction: 'before' | 'after'): Command {
+  return (state, dispatch) => {
+    if (direction === 'before') {
+      if (position <= 0) return false;
+      const selection = Selection.near(state.doc.resolve(position), -1);
+      if (selection instanceof AllSelection) return false;
+      if (dispatch) dispatch(state.tr.setSelection(selection).scrollIntoView());
+      return true;
+    }
+    const after = position + nodeSize;
+    const $after = state.doc.resolve(after);
+    if ($after.nodeAfter) {
+      const selection = Selection.near($after, 1);
+      if (!(selection instanceof AllSelection)) {
+        if (dispatch) dispatch(state.tr.setSelection(selection).scrollIntoView());
+        return true;
+      }
+    }
+    if (!dispatch) return true;
+    const transaction = state.tr.insert(after, nodeTypes.paragraph.create());
+    transaction.setSelection(TextSelection.create(transaction.doc, after + 1));
+    dispatch(transaction.scrollIntoView());
+    return true;
+  };
+}
+
+export function appendParagraphAfterTrailingBlock(state: EditorState): Transaction | null {
+  const last = state.doc.lastChild;
+  if (!last) return null;
+  if (last.type !== nodeTypes.code_block && !last.type.spec.atom) return null;
+  const at = state.doc.content.size;
+  const transaction = state.tr.insert(at, nodeTypes.paragraph.create());
+  transaction.setSelection(TextSelection.create(transaction.doc, at + 1));
+  return transaction;
+}
+
 export function inkstoneKeymap(): ReturnType<typeof keymap> {
+  const leaveSelectedNode = (direction: 'before' | 'after'): Command => (state, dispatch) => {
+    const selection = state.selection;
+    if (!(selection instanceof NodeSelection) || !selection.node.isBlock) return false;
+    return leaveNode(selection.from, selection.node.nodeSize, direction)(state, dispatch);
+  };
   return keymap({
     Enter: chainCommands(convertFencedCodeBlockOnEnter, splitListItemOnEnter),
+    ArrowDown: leaveSelectedNode('after'),
+    ArrowUp: leaveSelectedNode('before'),
     'Mod-b': toggleBold,
     'Mod-i': toggleItalic,
     'Mod-u': toggleUnderline,

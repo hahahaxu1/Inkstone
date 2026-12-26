@@ -2,7 +2,7 @@ import { dropCursor } from 'prosemirror-dropcursor';
 import { gapCursor } from 'prosemirror-gapcursor';
 import { history } from 'prosemirror-history';
 import { keymap } from 'prosemirror-keymap';
-import { DOMSerializer } from 'prosemirror-model';
+import { DOMSerializer, Slice } from 'prosemirror-model';
 import type { Node as PMNode } from 'prosemirror-model';
 import { NodeSelection, Plugin, TextSelection } from 'prosemirror-state';
 import type { EditorState, Transaction } from 'prosemirror-state';
@@ -10,7 +10,7 @@ import { columnResizing, goToNextCell, tableEditing } from 'prosemirror-tables';
 import { Decoration, DecorationSet } from 'prosemirror-view';
 import type { EditorView } from 'prosemirror-view';
 import { baseKeymapPlugin, inkstoneInputRules, inkstoneKeymap } from './commands';
-import { serializeMarkdown } from './markdown';
+import { parseMarkdown, serializeMarkdown } from './markdown';
 import { nodeTypes } from './schema';
 import { createSpellcheckerPlugin } from './spellcheck';
 import type { Spellchecker } from './spellcheck';
@@ -22,6 +22,7 @@ export interface EditorSetupOptions {
   spellCheck: boolean;
   autoPairBrackets?: boolean;
   smartPunctuation?: boolean;
+  latexMathDelimiters?: boolean;
   copyMode?: () => 'rich' | 'markdown' | 'plain';
   spellchecker?: () => Spellchecker | null;
   spellcheckEnabled?: () => boolean;
@@ -199,10 +200,22 @@ function clipboardPlugin(mode: () => 'rich' | 'markdown' | 'plain'): Plugin {
     }
   });
 }
+function markdownPasteSlice(text: string, latexMathDelimiters: boolean): Slice | null {
+  const normalized = text.replace(/\r\n?/g, '\n');
+  if (!normalized.trim()) return null;
+  try {
+    const parsed = parseMarkdown(normalized, { latexMathDelimiters });
+    if (parsed.doc.content.size === 0) return null;
+    return Slice.maxOpen(parsed.doc.content);
+  } catch {
+    return null;
+  }
+}
+
 function inputInteractionPlugin(options: EditorSetupOptions): Plugin {
   const imageFiles = (event: ClipboardEvent | DragEvent) => {
-    const files = Array.from(event instanceof ClipboardEvent ? event.clipboardData?.files ?? [] : event.dataTransfer?.files ?? [])
-      .filter((file) => file.type.startsWith('image/'));
+    const data = 'clipboardData' in event ? event.clipboardData : event.dataTransfer;
+    const files = Array.from(data?.files ?? []).filter((file) => file.type.startsWith('image/'));
     return files;
   };
 
@@ -213,6 +226,11 @@ function inputInteractionPlugin(options: EditorSetupOptions): Plugin {
         autocorrect: 'on',
         autocomplete: 'off',
         'data-gramm': 'false'
+      },
+      clipboardTextParser(text, _context, plain) {
+        // ProseMirror treats a falsy parser result as "use the default plain-text paste".
+        if (plain) return null as unknown as Slice;
+        return markdownPasteSlice(text, options.latexMathDelimiters ?? true) as Slice;
       },
       handlePaste(view, event) {
         const files = imageFiles(event);

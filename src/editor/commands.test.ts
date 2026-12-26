@@ -3,7 +3,7 @@ import type { Node as PMNode } from 'prosemirror-model';
 import { EditorState, TextSelection } from 'prosemirror-state';
 import type { Transaction } from 'prosemirror-state';
 import type { EditorView } from 'prosemirror-view';
-import { baseKeymapPlugin, inkstoneInputRules, inkstoneKeymap } from './commands';
+import { appendParagraphAfterTrailingBlock, baseKeymapPlugin, inkstoneInputRules, inkstoneKeymap, leaveNode } from './commands';
 import { parseMarkdown, serializeMarkdown } from './markdown';
 import { emptyDocument, inkstoneSchema, nodeTypes } from './schema';
 
@@ -182,5 +182,62 @@ describe('list keyboard behavior', () => {
     expect(next.doc.child(0).type.name).toBe('bullet_list');
     expect(next.doc.child(0).childCount).toBe(1);
     expect(next.doc.child(1).type.name).toBe('paragraph');
+  });
+});
+
+describe('block boundary navigation', () => {
+  it('creates and selects a paragraph below a trailing code block', () => {
+    const initial = stateFromMarkdown('```js\nconst a = 1;\n```');
+    const block = initial.doc.child(0);
+    const current = { current: initial };
+    const view = fakeView(current);
+    const moved = leaveNode(0, block.nodeSize, 'after')(current.current, view.dispatch, view);
+    expect(moved).toBe(true);
+    expect(current.current.doc.childCount).toBe(2);
+    expect(current.current.doc.child(1).type.name).toBe('paragraph');
+    expect(current.current.selection.$from.parent.type.name).toBe('paragraph');
+    expect(current.current.selection.from).toBe(current.current.doc.content.size - 1);
+  });
+
+  it('moves into an existing paragraph below a code block without adding blocks', () => {
+    const initial = stateFromMarkdown('```js\nconst a = 1;\n```\n\nBelow');
+    const block = initial.doc.child(0);
+    const current = { current: initial };
+    const view = fakeView(current);
+    const moved = leaveNode(0, block.nodeSize, 'after')(current.current, view.dispatch, view);
+    expect(moved).toBe(true);
+    expect(current.current.doc.childCount).toBe(2);
+    expect(current.current.selection.$from.parent.textContent).toBe('Below');
+    expect(current.current.selection.$from.parentOffset).toBe(0);
+  });
+
+  it('moves above a code block to the previous paragraph', () => {
+    const initial = stateFromMarkdown('Above\n\n```js\nconst a = 1;\n```');
+    const block = initial.doc.child(1);
+    const position = initial.doc.child(0).nodeSize;
+    const current = { current: initial };
+    const view = fakeView(current);
+    const moved = leaveNode(position, block.nodeSize, 'before')(current.current, view.dispatch, view);
+    expect(moved).toBe(true);
+    expect(current.current.selection.$from.parent.textContent).toBe('Above');
+    expect(current.current.selection.$from.parentOffset).toBe('Above'.length);
+  });
+
+  it('appends a paragraph transaction only when the document ends with an opaque block', () => {
+    const code = stateFromMarkdown('```js\nconst a = 1;\n```');
+    const codeTransaction = appendParagraphAfterTrailingBlock(code);
+    expect(codeTransaction).not.toBeNull();
+    const codeNext = code.apply(codeTransaction!);
+    expect(codeNext.doc.childCount).toBe(2);
+    expect(codeNext.doc.child(1).type.name).toBe('paragraph');
+    expect(codeNext.selection.$from.parent.type.name).toBe('paragraph');
+
+    const math = stateFromMarkdown('$$\nx = 1\n$$');
+    const mathTransaction = appendParagraphAfterTrailingBlock(math);
+    expect(mathTransaction).not.toBeNull();
+    expect(math.apply(mathTransaction!).doc.lastChild?.type.name).toBe('paragraph');
+
+    const paragraph = stateFromMarkdown('Already a paragraph');
+    expect(appendParagraphAfterTrailingBlock(paragraph)).toBeNull();
   });
 });

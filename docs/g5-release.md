@@ -2,23 +2,25 @@
 
 ## 发布结论
 
-Inkstone 0.1.1 Windows x64 已完成 Markdown 语法输入修复、完整验证和 Release 重建。发布构建为本地离线版本，不包含账号、云同步、激活、遥测或自动更新。本轮安装器烟雾按安全策略跳过，因为本机存在用户正常安装的 Inkstone 0.1.0，测试流程不得覆盖或卸载用户安装。
+Inkstone 0.1.2 Windows x64 已完成智能粘贴与代码块边界导航修复、完整验证和 Release 重建。发布构建为本地离线版本，不包含账号、云同步、激活、遥测或自动更新。本轮安装器烟雾按安全策略跳过，因为本机存在用户正常安装的 Inkstone 0.1.0，测试流程不得覆盖或卸载用户安装。
 
 ## 最终产物
 
 | 产物 | 大小 | SHA-256 |
 |---|---:|---|
-| `src-tauri/target/release/inkstone.exe` | 13,751,808 bytes (13.11 MiB) | `BD3AE03CE3268686F758E1B7641D7051A5EA211F0626E80E024979D78E360E48` |
-| `src-tauri/target/release/bundle/nsis/Inkstone_0.1.1_x64-setup.exe` | 9,659,268 bytes (9.21 MiB) | `9E890F29CA2FD7F75AB97367C439472AE11F712A10F45DF485666BB43A305F61` |
+| `src-tauri/target/release/inkstone.exe` | 13,752,832 bytes (13.12 MiB) | `3657E4A6309B26CF727986A967D87550C82DDF2B2BDA34357021B70CCD5C9505` |
+| `src-tauri/target/release/bundle/nsis/Inkstone_0.1.2_x64-setup.exe` | 9,658,721 bytes (9.21 MiB) | `037E0F231D6320B089A6541B15A13FD9E5FFF7714CF86369C1A8F9ADE2874207` |
 
 机器可读发布清单见 `docs/release-manifest.json`。
 
 ## 最新回归修复
 
+- 实时预览粘贴纯文本 Markdown 自动解析并渲染标题、强调、列表、代码块与行内公式等格式；`Ctrl+Shift+V` 仍保持纯文本粘贴，富文本 HTML 粘贴继续按格式解析。
+- 代码块最后一行按 `ArrowDown`、首行按 `ArrowUp` 可跳出块边界；位于文档末尾时自动创建并聚焦下方段落，点击末尾代码块下方空白区域也会创建可编辑段落，选中的块级原子节点同样支持方向键跳出。
 - 无序、有序和任务列表现在通过专用 `splitListItem` 命令续行；输入内容后回车立即生成同级下一项，空末尾项回车仅退出空项并保留前序列表。
 - 重构智能破折号规则，`---`、`***`、`___` 均可直接生成分隔线，不再被 `--` 的标点转换截获。
 - 补齐任务列表、行内代码、下划线、上下标和行内公式输入规则；修复 `**粗体**` 输入过程中被误判为斜体，以及代码围栏需空格触发的问题。
-- 新增独立 `npm run test:syntax` Release WebView2 语法输入回归，覆盖 11 个语法交互场景。
+- 新增独立 `npm run test:syntax` WebView2 运行态回归，覆盖 13 项语法与编辑交互场景，包括代码块末尾方向键创建下方段落与 Markdown 粘贴渲染格式。
 
 - 实时预览与源码模式切换时取消旧滚动位置恢复，并在切换后连续定位当前光标所在行，确保双向切换后光标行可见。
 - 点击编辑区正文下方空白区域时，光标明确移动到文档末尾；空文档点击空白区域时固定到开头，不再沿用旧的零散选区。
@@ -51,17 +53,17 @@ Inkstone 0.1.1 Windows x64 已完成 Markdown 语法输入修复、完整验证�
 
 ## 验证结果
 
-- `npm run verify`：TypeScript/Vite 构建通过；前端 14 个测试文件、72 个测试通过；Rust 37 个测试通过；65 个 UI 源文件无 emoji；rustfmt 与 Clippy `-D warnings` 通过；10 万词解析/序列化性能测试通过。
+- `npm run verify`：TypeScript/Vite 构建通过；前端 14 个测试文件、81 个测试通过；Rust 37 个测试通过；65 个 UI 源文件无 emoji；rustfmt 与 Clippy `-D warnings` 通过；10 万词解析/序列化性能测试通过。
 - `npm audit --omit=dev`：生产依赖漏洞为 0。
-- `npm run test:syntax`：Release WebView2 语法输入回归 11/11 通过，覆盖标题、引用、列表续行、空列表项退出、任务列表、分隔线、代码围栏、行内标记、行内与块公式。
-- 0.1.1 Release 启动烟雾通过：启动 144.1 ms，主进程私有内存 6,590,464 bytes，工作集 34,263,040 bytes。
+- `npm run test:syntax`：在隔离调试构建（仅运行态标识覆盖，同一 0.1.2 源码树）的真实 WebView2 中 13/13 通过，覆盖标题、引用、列表续行、空列表项退出、任务列表、分隔线、代码围栏、行内标记、行内与块公式、代码块末尾向下创建段落与 Markdown 粘贴渲染。
+- 0.1.2 Release 构建完成并校验可执行文件与安装包的版本元数据和 SHA-256；由于本机用户实例占用单实例锁，未重复执行启动烟雾与全量 UI 烟雾。
 - 0.1.0 基线全量运行态烟雾保持 93/93 通过，覆盖编辑区主菜单、格式/插入二级菜单、标签页、文件/文件夹、工作区侧栏、大纲、图片和拼写建议菜单，以及搜索/恢复/标题栏/状态栏/偏好窗口无菜单场景。
 - 模式切换回归：实时预览→源码、源码→实时预览均保持当前光标行可见；正文下方空白点击定位文档末尾，空文档定位开头。
 - 运行态继续覆盖：代码块主题化语言菜单、图表主题化类型菜单、亮暗节点菜单、公式聚焦无浮层/无轮廓/无原生选择高亮、公式工具条悬停宽限、只读单击/双击公式稳定、打字机模式代码块居中、CJK 粗体与代码内乘号回归、文档标题行中心线对齐、无工作区底部对齐、数学 SVG、跨模式撤销、光标共享、专注模式、图片工具条和导出流程。
 - 安装器烟雾：本轮跳过。检测到用户正常安装 `D:\dev\tools\md\Inkstone`（0.1.0）；测试脚本拒绝覆盖或卸载现有安装。
 - 性能烟雾：文档 1,003,079 bytes；进程启动 124.6 ms；Inkstone 主进程私有内存 7,401,472 bytes；主进程工作集 34,807,808 bytes；WebView2 进程树私有内存 388,284,416 bytes、工作集 504,647,680 bytes。
 - 最新运行时烟雾的可编辑启动为 917 ms、输入 p95 为 14.2 ms，均满足目标。
-- `docs/runtime-syntax-latest.json` 保存最终 0.1.1 可执行文件的语法专项证据，`docs/installer-smoke-latest.json` 保存本轮安全跳过记录；`docs/runtime-ui-latest.json` 与 `docs/performance-latest.json` 保存 0.1.0 基线最终自动化证据。
+- `docs/runtime-syntax-latest.json` 保存 0.1.2 源码隔离调试构建的 13 项运行态回归证据，`docs/installer-smoke-latest.json` 保存本轮安全跳过记录；`docs/runtime-ui-latest.json` 与 `docs/performance-latest.json` 保存 0.1.0 基线最终自动化证据。
 - Windows parity matrix 共 92 个实现项全部为 `IMPLEMENTED`；7 个明确边界为账号/遥测/自动更新、macOS 专属能力、Typora 主题 DOM 兼容、UI emoji 和专有资产复制。
 
 ## 视觉证据

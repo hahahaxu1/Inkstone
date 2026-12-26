@@ -1,6 +1,6 @@
 import DOMPurify from 'dompurify';
 import { Compartment, EditorState as CodeMirrorState } from '@codemirror/state';
-import type { Extension } from '@codemirror/state';
+import type { Extension, SelectionRange } from '@codemirror/state';
 import { EditorView as CodeMirrorView, drawSelection, dropCursor, keymap } from '@codemirror/view';
 import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirror/commands';
 import { bracketMatching, defaultHighlightStyle, HighlightStyle, indentOnInput, indentUnit, LanguageDescription, syntaxHighlighting } from '@codemirror/language';
@@ -8,6 +8,7 @@ import { tags } from '@lezer/highlight';
 import type { Node as PMNode } from 'prosemirror-model';
 import { TextSelection } from 'prosemirror-state';
 import type { EditorView, NodeView } from 'prosemirror-view';
+import { leaveNode } from './commands';
 import { renderDiagram } from './diagrams';
 import { typesetMath } from './mathjax';
 import { NodeSelectMenu } from './nodeSelect';
@@ -209,7 +210,13 @@ export class CodeBlockView extends AtomNodeView {
           indentUnit.of('  '),
           CodeMirrorState.tabSize.of(2),
           this.readOnlyCompartment.of(CodeMirrorState.readOnly.of(!editorView.editable)),
-          keymap.of([...defaultKeymap, ...historyKeymap, indentWithTab]),
+          keymap.of([
+            { key: 'ArrowDown', run: (target) => this.exitAtBoundary(target, 'after') },
+            { key: 'ArrowUp', run: (target) => this.exitAtBoundary(target, 'before') },
+            ...defaultKeymap,
+            ...historyKeymap,
+            indentWithTab
+          ]),
           CodeMirrorView.lineWrapping,
           syntaxHighlighting(inkstoneCodeHighlight, { fallback: true }),
           syntaxHighlighting(defaultHighlightStyle, { fallback: true }),
@@ -293,6 +300,34 @@ export class CodeBlockView extends AtomNodeView {
     const position = this.getPos();
     if (typeof position === 'number') this.services.centerCodeBlock?.(position);
   };
+
+  private readonly exitAtBoundary = (cmView: CodeMirrorView, direction: 'before' | 'after'): boolean => {
+    if (!this.editorView.editable) return false;
+    const selection = cmView.state.selection;
+    if (selection.ranges.length !== 1) return false;
+    const range = selection.main;
+    if (!range.empty) return false;
+    const line = cmView.state.doc.lineAt(range.head);
+    if (direction === 'after' ? line.number !== cmView.state.doc.lines : line.number !== 1) return false;
+    if (this.hasVisualLineInDirection(cmView, range, direction)) return false;
+    const position = this.getPos();
+    if (typeof position !== 'number') return false;
+    const command = leaveNode(position, this.node.nodeSize, direction);
+    if (!command(this.editorView.state, this.editorView.dispatch, this.editorView)) return false;
+    this.editorView.focus();
+    return true;
+  };
+
+  private hasVisualLineInDirection(view: CodeMirrorView, range: SelectionRange, direction: 'before' | 'after'): boolean {
+    const moved = view.moveVertically(range, direction === 'after');
+    if (moved.head === range.head) return false;
+    const current = view.coordsAtPos(range.head);
+    const adjacent = view.coordsAtPos(moved.head);
+    if (!current || !adjacent) return false;
+    return direction === 'after'
+      ? adjacent.top > current.top + 1
+      : adjacent.top < current.top - 1;
+  }
 }
 
 export class MathNodeView extends AtomNodeView {

@@ -17,6 +17,7 @@ import { scrollProseMirrorPositionToRatio } from './scrollPosition';
 import type { TextMatch } from './search';
 import { getSelectionSummary } from './selection';
 import type { EditorSelectionSummary } from './selection';
+import { appendParagraphAfterTrailingBlock } from './commands';
 import { createEditorPlugins } from './setup';
 import { nodeTypes } from './schema';
 import type { Spellchecker } from './spellcheck';
@@ -201,6 +202,7 @@ export const LivePreviewEditor = forwardRef<LivePreviewHandle, LivePreviewEditor
         copyMode: () => copyModeRef.current,
         autoPairBrackets: props.autoPairBrackets ?? true,
         smartPunctuation: props.smartPunctuation ?? true,
+        latexMathDelimiters: props.latexMathDelimiters ?? true,
         spellchecker: () => spellcheckerRef.current,
         spellcheckEnabled: () => spellCheckRef.current,
         onEscape: () => onEscapeRef.current?.(),
@@ -518,6 +520,12 @@ export const LivePreviewEditor = forwardRef<LivePreviewHandle, LivePreviewEditor
         const isEmpty = doc.textContent.trim().length === 0;
         let position = startPosition;
         if (!isEmpty && event.clientY >= editorRect.bottom) {
+          const trailing = appendParagraphAfterTrailingBlock(view.state);
+          if (trailing) {
+            view.dispatch(trailing.scrollIntoView());
+            view.focus();
+            return;
+          }
           position = doc.content.size;
         } else if (!isEmpty && event.clientY > editorRect.top) {
           position = view.posAtCoords({ left: event.clientX, top: event.clientY })?.pos ?? doc.content.size;

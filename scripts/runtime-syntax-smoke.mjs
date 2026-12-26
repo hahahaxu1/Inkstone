@@ -258,6 +258,33 @@ try {
   check("fenced-code-enter", fenced.present && fenced.language.includes("typescript"), JSON.stringify(fenced));
   await resetEditor();
 
+  await insertText("```js");
+  await pressEnter();
+  await waitFor('Boolean(document.querySelector(".code-node"))', "js code block for exit");
+  await evaluate('document.querySelector(".code-node .cm-content")?.focus()');
+  await insertText("const a = 1;");
+  const codeArrow = { key: "ArrowDown", code: "ArrowDown", windowsVirtualKeyCode: 40, nativeVirtualKeyCode: 40 };
+  await send("Input.dispatchKeyEvent", { type: "keyDown", ...codeArrow });
+  await send("Input.dispatchKeyEvent", { type: "keyUp", ...codeArrow });
+  await sleep(220);
+  const codeExit = await evaluate(`(() => { const editor = document.querySelector('.inkstone-prosemirror'); const last = editor?.lastElementChild; return { code: Boolean(editor?.querySelector('.code-node')), lastTag: last?.tagName ?? '', lastText: last?.textContent?.trim() ?? '' }; })()`);
+  check("code-block-arrow-down-creates-paragraph-below", codeExit.code && codeExit.lastTag === "P" && codeExit.lastText === "", JSON.stringify(codeExit));
+  await resetEditor();
+
+  const pasteResult = await evaluate(`(() => {
+    const editor = document.querySelector('.inkstone-prosemirror');
+    editor.focus();
+    const data = new DataTransfer();
+    data.setData('text/plain', '# Pasted Title\\n\\n**bold** and *italic*\\n\\n- item one\\n- item two');
+    const event = new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true });
+    editor.dispatchEvent(event);
+    return true;
+  })()`);
+  await sleep(260);
+  const pasted = await evaluate(`(() => { const editor = document.querySelector('.inkstone-prosemirror'); return { heading: editor?.querySelector('h1')?.textContent ?? '', strong: editor?.querySelector('strong')?.textContent ?? '', em: editor?.querySelector('em')?.textContent ?? '', listItems: editor?.querySelectorAll('ul > li').length ?? 0 }; })()`);
+  check("markdown-paste-renders-formatting", pasteResult && pasted.heading === "Pasted Title" && pasted.strong === "bold" && pasted.em === "italic" && pasted.listItems === 2, JSON.stringify(pasted));
+  await resetEditor();
+
   const result = {
     generatedAt: new Date().toISOString(),
     executable,
